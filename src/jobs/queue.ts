@@ -1,4 +1,5 @@
 import { Queue } from "bullmq";
+import { type CatalogSyncResult } from "../services/catalog-sync.service.js";
 import { config } from "../config.js";
 
 // ─── Connection Options ───────────────────────────────────────────────────────
@@ -90,7 +91,7 @@ export const expireQueue = new Queue<ExpireJobData, void, ExpireJobName>(
  * Sync queue — sinkronisasi harga produk dari Digiflazz ke DB.
  * 3 jenis job: full (jam 03.00), partial (tiap 6 jam), ondemand (admin).
  */
-export const syncQueue = new Queue<SyncJobData, void, SyncJobName>(
+export const syncQueue = new Queue<SyncJobData, CatalogSyncResult, SyncJobName>(
   QUEUE_NAMES.SYNC,
   {
     connection: connectionOptions,

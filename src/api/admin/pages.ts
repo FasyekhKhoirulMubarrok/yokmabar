@@ -212,13 +212,13 @@ ${nav("dashboard")}
 
   <div class="card">
     <div class="section-header">
-      <h2>Sinkronisasi Harga</h2>
+      <h2>Sinkronisasi Katalog</h2>
       <div class="flex gap-1">
         <span id="sync-status" class="text-sm"></span>
         <button class="btn btn-primary btn-sm" id="btn-sync" onclick="triggerSync()">Sync Sekarang</button>
       </div>
     </div>
-    <p class="text-sm">Ambil harga terbaru dari Digiflazz dan perbarui database. Cooldown 15 menit.</p>
+    <p class="text-sm">Samakan harga dan ketersediaan dengan Digiflazz. Produk yang dihapus supplier dinonaktifkan. Cooldown 15 menit.</p>
   </div>
 
   <div class="card mt-1">
@@ -264,29 +264,47 @@ async function loadStats() {
   document.getElementById('stat-activeEvents').textContent = d.activeEvents;
 }
 
+let syncStatusTimer;
 async function loadSyncStatus() {
-  const res = await apiFetch('/api/admin/sync/status');
-  if (!res) return;
-  const d = await res.json();
+  clearTimeout(syncStatusTimer);
   const btn = document.getElementById('btn-sync');
   const status = document.getElementById('sync-status');
-  if (d.cooldown > 0) {
-    btn.disabled = true;
-    status.textContent = 'Cooldown: ' + d.cooldown + 's';
-    setTimeout(loadSyncStatus, 5000);
-  } else {
+  try {
+    const res = await apiFetch('/api/admin/sync/status');
+    if (!res) return;
+    if (!res.ok) throw new Error('Gagal memeriksa status sync.');
+    const d = await res.json();
+    const busy = ['waiting', 'active', 'delayed', 'prioritized', 'waiting-children'].includes(d.state);
+    btn.disabled = busy || d.cooldown > 0;
+    let message = busy ? 'Sinkronisasi sedang diproses…' : '';
+    if (d.state === 'completed' && d.result) {
+      message = 'Sync selesai: ' + d.result.processed + ' produk diproses, ' + d.result.deactivated + ' dinonaktifkan.';
+    } else if (d.state === 'failed') {
+      message = d.message;
+    }
+    status.textContent = message + (d.cooldown > 0 ? ' Cooldown: ' + d.cooldown + 's' : '');
+    if (busy || d.cooldown > 0) syncStatusTimer = setTimeout(loadSyncStatus, 3000);
+  } catch {
+    status.textContent = 'Status sync belum dapat diperiksa. Coba lagi.';
     btn.disabled = false;
-    status.textContent = '';
+    syncStatusTimer = setTimeout(loadSyncStatus, 5000);
   }
 }
 
 async function triggerSync() {
   const btn = document.getElementById('btn-sync');
+  clearTimeout(syncStatusTimer);
   btn.disabled = true;
-  const res = await apiFetch('/api/admin/sync', { method: 'POST' });
-  if (!res) return;
-  if (res.ok) { toast('Sync dijadwalkan!'); loadSyncStatus(); }
-  else { const d = await res.json(); toast(d.message ?? 'Gagal', false); btn.disabled = false; }
+  try {
+    const res = await apiFetch('/api/admin/sync', { method: 'POST' });
+    if (!res) return;
+    if (res.ok) toast('Sync masuk antrean. Menunggu hasil…');
+    else { const d = await res.json(); toast(d.message ?? 'Gagal menjadwalkan sync', false); }
+  } catch {
+    toast('Gagal menghubungi server.', false);
+  } finally {
+    await loadSyncStatus();
+  }
 }
 
 loadStats();

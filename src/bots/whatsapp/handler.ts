@@ -8,16 +8,15 @@ import {
   searchProducts,
 } from "../../services/product.service.js";
 import { getPointSummary, redeemPoints } from "../../services/point.service.js";
-import { createOrder, setPaymentUrl, cancelOrder } from "../../services/order.service.js";
+import { createOrder, setPaymentUrl, cancelOrder, markAsPaid } from "../../services/order.service.js";
 import { createInvoice } from "../../services/payment.service.js";
-import { getBalance } from "../../services/balance.service.js";
-import { notifyAdminInsufficientBalance } from "../../services/notification.service.js";
-import { scheduleOrderExpiry } from "../../jobs/queue.js";
+import { scheduleOrderExpiry, enqueueOrderProcessing } from "../../jobs/queue.js";
 import { getRecentOrders, formatOrderHistory } from "../../services/history.service.js";
 import { createFeedback, addAdminReply, addUserReply, closeFeedback, getFeedbackWithUser, normalizeTicketId } from "../../services/feedback.service.js";
 import { notifyAdminFeedback, notifyAdminFeedbackUserReply, notifyUserFeedbackReply, notifyUserFeedbackClosed } from "../../services/notification.service.js";
 import { config } from "../../config.js";
 import { stripBrandPrefix } from "../../utils/formatter.js";
+import { checkProductReadiness } from "../../services/checkout.service.js";
 import { checkGameId } from "../../services/supplier.service.js";
 import { type Product } from "@prisma/client";
 import { getActiveEvent, applyEventPricing, eventAppliesToItem } from "../../services/event.service.js";
@@ -58,6 +57,7 @@ interface WaState {
   inquiryUsername?: string | null;
   userId?: string;
   pointDiscount?: number;
+  pointsToRedeem?: number;
   effectivePrice?: number;      // harga setelah event pricing
   strikethroughPrice?: number;  // harga coret (untuk display)
   discountPercent?: number;     // persentase diskon
@@ -657,7 +657,7 @@ async function handleConfirm(phone: string, text: string, state: WaState): Promi
     return;
   }
 
-  await sendPaymentMenu(phone, { ...state, userId, pointDiscount: 0 });
+  await sendPaymentMenu(phone, { ...state, userId, pointDiscount: 0, pointsToRedeem: 0 });
 }
 
 async function handleOfferPoints(phone: string, text: string, state: WaState): Promise<void> {
@@ -665,13 +665,13 @@ async function handleOfferPoints(phone: string, text: string, state: WaState): P
 
   if (text === "1") {
     const summary = await getPointSummary(userId);
-    const discount = await redeemPoints(userId, summary.maxRedeemablePoints);
-    await sendPaymentMenu(phone, { ...state, userId, pointDiscount: discount });
+    const discount = summary.maxDiscount;
+    await sendPaymentMenu(phone, { ...state, userId, pointDiscount: discount, pointsToRedeem: summary.maxRedeemablePoints });
     return;
   }
 
   if (text === "2") {
-    await sendPaymentMenu(phone, { ...state, userId, pointDiscount: 0 });
+    await sendPaymentMenu(phone, { ...state, userId, pointDiscount: 0, pointsToRedeem: 0 });
     return;
   }
 
@@ -737,47 +737,63 @@ async function handleSelectPayment(phone: string, text: string, state: WaState):
   if (product === undefined) { await sendMainMenu(phone); return; }
 
   const userId = state.userId ?? (await getOrCreateUser(phone));
-  const finalAmount = Math.max((state.effectivePrice ?? product.price) - (state.pointDiscount ?? 0), 0);
-
-  // Cek saldo Digiflazz sebelum buat invoice
-  if (finalAmount > 0) {
-    try {
-      const { balance } = await getBalance();
-      if (balance < finalAmount) {
-        await clearState(phone);
-        await sendWhatsApp(phone, "😔 Maaf, layanan top up sedang tidak tersedia saat ini.\nCoba lagi dalam beberapa saat ya!");
-        void notifyAdminInsufficientBalance(
-          "WHATSAPP",
-          phone,
-          null,
-          product.brand,
-          product.itemName,
-          finalAmount,
-        ).catch(() => null);
-        return;
-      }
-    } catch {
-      // Jika cek saldo gagal, tetap lanjut — jangan blok user karena error internal
-    }
+  const readiness = await checkProductReadiness(product.itemCode, { platform: "WHATSAPP", platformUserId: phone, username: null });
+  if (!readiness.ok) {
+    await clearState(phone);
+    await sendWhatsApp(phone, readiness.message);
+    return;
   }
+  if (readiness.salePrice !== (state.effectivePrice ?? product.price)) {
+    await sendWhatsApp(phone, "Harga produk berubah. Periksa dan konfirmasi harga terbaru ya!");
+    const { strikethroughPrice: _strike, discountPercent: _percent, ...rest } = state;
+    await showConfirmation(phone, {
+      ...rest, products: [readiness.product], selectedBrand: readiness.product.brand,
+      effectivePrice: readiness.salePrice, pointDiscount: 0, pointsToRedeem: 0,
+      ...(readiness.eventPricing !== null && {
+        strikethroughPrice: readiness.eventPricing.strikethroughPrice,
+        discountPercent: readiness.eventPricing.discountPercent,
+      }),
+    });
+    return;
+  }
+  let discount = state.pointDiscount ?? 0;
+  try {
+    if ((state.pointsToRedeem ?? 0) > 0) {
+      discount = await redeemPoints(userId, state.pointsToRedeem!);
+    }
+  } catch (err) {
+    console.error("[whatsapp] redeemPoints error:", err);
+    await clearState(phone);
+    await sendWhatsApp(phone, "Poin belum bisa digunakan. Ketik menu untuk mencoba lagi ya!");
+    return;
+  }
+  const finalAmount = Math.max(readiness.salePrice - discount, 0);
 
   await sendWhatsApp(phone, `⏳ Membuat tagihan, sebentar ya...`);
 
   try {
     const order = await createOrder({
       userId,
-      game: product.brand,
+      game: readiness.product.brand,
       gameUserId: state.gameUserId ?? "",
       ...(state.gameServerId != null && state.gameServerId !== "" && { gameServerId: state.gameServerId }),
       itemCode: product.itemCode,
-      itemName: product.itemName,
+      itemName: readiness.product.itemName,
       amount: finalAmount,
     });
+
+    if (finalAmount === 0) {
+      await markAsPaid(order.id, "POINTS");
+      await enqueueOrderProcessing(order.id);
+      await clearState(phone);
+      await sendWhatsApp(phone, `Order #${order.paymentRef} diproses menggunakan poin. Top up sedang diproses!`);
+      return;
+    }
 
     const invoice = await createInvoice({
       merchantOrderId: order.paymentRef!,
       amount: finalAmount,
-      itemName: product.itemName,
+      itemName: readiness.product.itemName,
       customerName: `WA ${phone}`,
       customerEmail: `wa${phone}@yokmabar.app`,
       paymentMethod,

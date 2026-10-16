@@ -1,13 +1,10 @@
 import { Hono } from "hono";
 import { db } from "../../db/client.js";
 import { getBalance } from "../../services/balance.service.js";
-import { triggerOndemandSync } from "../../jobs/sync.worker.js";
-import { redis } from "../../db/redis.js";
+import { triggerOndemandSync, getSyncStatus, SyncCooldownError } from "../../jobs/sync.worker.js";
 import { getReviewChannelId, setReviewChannelId } from "../../services/review.service.js";
 
 const stats = new Hono();
-
-const SYNC_COOLDOWN_KEY = "sync:ondemand:cooldown";
 
 // GET /api/admin/stats
 stats.get("/", async (c) => {
@@ -38,19 +35,19 @@ stats.get("/", async (c) => {
 
 // POST /api/admin/sync
 stats.post("/sync", async (c) => {
-  const cooldown = await redis.ttl(SYNC_COOLDOWN_KEY);
-  if (cooldown > 0) {
-    return c.json({ message: `Cooldown aktif. Coba lagi dalam ${cooldown} detik.`, cooldown }, 429);
+  try {
+    const jobId = await triggerOndemandSync();
+    return c.json({ ok: true, jobId }, 202);
+  } catch (err) {
+    if (err instanceof SyncCooldownError) {
+      return c.json({ message: err.message, cooldown: err.cooldown }, 429);
+    }
+    throw err;
   }
-  await triggerOndemandSync();
-  return c.json({ ok: true });
 });
 
-// GET /api/admin/sync/status
-stats.get("/sync/status", async (c) => {
-  const cooldown = await redis.ttl(SYNC_COOLDOWN_KEY);
-  return c.json({ cooldown: cooldown > 0 ? cooldown : 0 });
-});
+// GET /api/admin/sync/status — actual queue state, not just the cooldown.
+stats.get("/sync/status", async (c) => c.json(await getSyncStatus()));
 
 // GET /api/admin/orders?page=1&status=&search=
 stats.get("/orders", async (c) => {

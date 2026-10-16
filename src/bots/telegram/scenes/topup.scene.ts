@@ -10,10 +10,9 @@ import { formatNominalLabel, generateQrBuffer, getBrandEmoji, stripBrandPrefix }
 import { getPopularBrands, getProductsByBrand, searchProducts } from "../../../services/product.service.js";
 import { getPointSummary, redeemPoints } from "../../../services/point.service.js";
 import { createOrder, setPaymentUrl, markAsPaid, cancelOrder } from "../../../services/order.service.js";
+import { checkProductReadiness, type CheckoutReadiness } from "../../../services/checkout.service.js";
 import { checkGameId } from "../../../services/supplier.service.js";
 import { createInvoice } from "../../../services/payment.service.js";
-import { getBalance } from "../../../services/balance.service.js";
-import { notifyAdminInsufficientBalance } from "../../../services/notification.service.js";
 import { scheduleOrderExpiry, enqueueOrderProcessing } from "../../../jobs/queue.js";
 import { type Product, type PriceEvent } from "@prisma/client";
 import { getActiveEvent, applyEventPricing, eventAppliesToItem, type EventPricing } from "../../../services/event.service.js";
@@ -375,13 +374,9 @@ async function stepOfferPoints(
 
   if (cb.callbackQuery.data === "points:skip") return 0;
 
-  // Tukar poin → return nilai diskon
-  const discount = await conversation.external(() =>
-    redeemPoints(userId, summary.maxRedeemablePoints),
-  );
-  return discount;
+  // Select only; deduct after the live supplier check succeeds.
+  return summary.maxRedeemablePoints;
 }
-
 
 // ─── Main Scene ───────────────────────────────────────────────────────────────
 
@@ -468,8 +463,43 @@ export async function topUpScene(
   }
 
   // ── Step 6: Tawaran poin ────────────────────────────────────────────────────
-  const pointDiscount = await stepOfferPoints(conversation, ctx, userId, effectivePrice);
-  const finalAmount = Math.max(effectivePrice - pointDiscount, 0);
+  let acceptedPrice = effectivePrice;
+  let selectedPoints = 0;
+  let readiness: CheckoutReadiness;
+  while (true) {
+    selectedPoints = await stepOfferPoints(conversation, ctx, userId, acceptedPrice);
+    await ctx.reply("⏳ Memeriksa kesiapan produk...");
+    readiness = await conversation.external(() => checkProductReadiness(product.itemCode, { platform: "TELEGRAM", platformUserId: String(telegramUser.id), username: telegramUser.username ?? telegramUser.first_name }));
+    if (!readiness.ok) {
+      await clearMarker();
+      await ctx.reply(readiness.message);
+      return;
+    }
+    if (readiness.salePrice === acceptedPrice) break;
+    await ctx.reply("Harga produk berubah. Periksa dan konfirmasi harga terbaru ya!");
+    const latest = readiness;
+    const accepted = await stepConfirm(conversation, ctx, latest.product, gameUserId,
+      gameServerId, latest.salePrice, latest.eventPricing, inquiryUsername);
+    if (!accepted) {
+      await clearMarker();
+      await ctx.reply("Order dibatalkan. Ketik /topup untuk mulai lagi ya!");
+      return;
+    }
+    acceptedPrice = latest.salePrice;
+  }
+  const checkoutProduct = readiness.product;
+  let pointDiscount = 0;
+  try {
+    if (selectedPoints > 0) {
+      pointDiscount = await conversation.external(() => redeemPoints(userId, selectedPoints));
+    }
+  } catch (err) {
+    console.error("[telegram] redeemPoints error:", err);
+    await clearMarker();
+    await ctx.reply("Poin belum bisa digunakan. Coba /topup lagi sebentar ya!");
+    return;
+  }
+  const finalAmount = Math.max(acceptedPrice - pointDiscount, 0);
 
   // ── Step 7: Buat order + invoice (QRIS) ─────────────────────────────────────
   await ctx.reply("⏳ Memproses order...");
@@ -479,11 +509,11 @@ export async function topUpScene(
     order = await conversation.external(() =>
       createOrder({
         userId,
-        game: brand!,
+        game: checkoutProduct.brand,
         gameUserId,
         ...(gameServerId !== null && { gameServerId }),
-        itemCode: product.itemCode,
-        itemName: product.itemName,
+        itemCode: checkoutProduct.itemCode,
+        itemName: checkoutProduct.itemName,
         amount: finalAmount,
       }),
     );
@@ -496,42 +526,19 @@ export async function topUpScene(
 
   // ── Jika poin menutupi full harga, bypass Duitku ────────────────────────────
   if (finalAmount === 0) {
-    await conversation.external(() =>
-      Promise.all([
-        markAsPaid(order.id, "POINTS"),
-        enqueueOrderProcessing(order.id),
-      ]),
-    );
+    await conversation.external(async () => {
+      await markAsPaid(order.id, "POINTS");
+      await enqueueOrderProcessing(order.id);
+    });
     await clearMarker();
     await ctx.reply(
       `✅ <b>Order diproses!</b>\n` +
       `Order    : #${order.paymentRef}\n` +
-      `Item     : ${stripBrandPrefix(product.brand, product.itemName)}\n\n` +
+      `Item     : ${stripBrandPrefix(checkoutProduct.brand, checkoutProduct.itemName)}\n\n` +
       `Pembayaran menggunakan poin. Top up sedang diproses! 🚀`,
       { parse_mode: "HTML" },
     );
     return;
-  }
-
-  // Cek saldo Digiflazz sebelum buat invoice
-  try {
-    const { balance } = await conversation.external(() => getBalance());
-    if (balance < finalAmount) {
-      await clearMarker();
-      await cancelOrder(order.id);
-      await ctx.reply("😔 Maaf, layanan top up sedang tidak tersedia saat ini.\nCoba lagi dalam beberapa saat ya!");
-      void notifyAdminInsufficientBalance(
-        "TELEGRAM",
-        String(telegramUser.id),
-        telegramUser.username ?? telegramUser.first_name,
-        product.brand,
-        product.itemName,
-        finalAmount,
-      ).catch(() => null);
-      return;
-    }
-  } catch {
-    // Jika cek saldo gagal, tetap lanjut — jangan blok user karena error internal
   }
 
   let invoice;
@@ -540,7 +547,7 @@ export async function topUpScene(
       createInvoice({
         merchantOrderId: order.paymentRef!,
         amount: finalAmount,
-        itemName: product.itemName,
+        itemName: checkoutProduct.itemName,
         customerName: telegramUser.first_name,
         customerEmail: `tg${telegramUser.id}@yokmabar.app`,
         paymentMethod: "QRIS",

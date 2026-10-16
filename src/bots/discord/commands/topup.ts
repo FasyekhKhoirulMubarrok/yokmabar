@@ -25,11 +25,10 @@ import {
 } from "../../../services/product.service.js";
 import { getPointSummary, redeemPoints } from "../../../services/point.service.js";
 import { createOrder, setPaymentUrl, markAsPaid } from "../../../services/order.service.js";
-import { getBalance } from "../../../services/balance.service.js";
-import { notifyAdminInsufficientBalance } from "../../../services/notification.service.js";
 import { createInvoice } from "../../../services/payment.service.js";
 import { scheduleOrderExpiry, enqueueOrderProcessing } from "../../../jobs/queue.js";
 import { type Product } from "@prisma/client";
+import { checkProductReadiness } from "../../../services/checkout.service.js";
 import { checkGameId } from "../../../services/supplier.service.js";
 import { getActiveEvent, applyEventPricing, eventAppliesToItem } from "../../../services/event.service.js";
 
@@ -317,7 +316,8 @@ export async function handleTopupModalSubmit(
 
   const row = new ActionRowBuilder<ButtonBuilder>().addComponents(confirmButton, cancelButton);
 
-  await interaction.editReply({ embeds: [embed], components: [row] });
+  const confirmation = await interaction.editReply({ embeds: [embed], components: [row] });
+  await redis.set(`discord:quote:${confirmation.id}`, String(effectivePrice), "EX", 600);
 }
 
 // ─── Button Handler ───────────────────────────────────────────────────────────
@@ -345,23 +345,38 @@ export async function handleTopupButton(
 
   await interaction.deferUpdate();
 
-  // Ambil produk
   const discordUser = interaction.user;
-  const brand = interaction.message.embeds[0]?.fields.find((f) => f.name === "Game")?.value ?? "";
-  const products = await getProductsByBrand(brand);
-  const product = products.find((p: Product) => p.itemCode === itemCode);
-
-  if (product === undefined || userId === undefined) {
-    await interaction.editReply({ content: "😅 Produk tidak ditemukan.", embeds: [], components: [] });
+  if (userId === undefined || itemCode === undefined ||
+      userId !== await getOrCreateUser(discordUser.id, discordUser.username)) {
+    await interaction.editReply({ content: "Sesi tidak valid. Mulai lagi dengan /topup ya!", embeds: [], components: [] });
     return;
   }
-
-  // Re-check event pricing saat tombol ditekan (termasuk scope ITEMS)
-  const activeEvent = await getActiveEvent(brand, product.itemCode);
-  const eventPricing = activeEvent !== null && product.basePrice > 0
-    ? applyEventPricing(product.basePrice, activeEvent)
-    : null;
-  const baseAmount = eventPricing !== null ? eventPricing.actualPrice : product.price;
+  const readiness = await checkProductReadiness(itemCode, { platform: "DISCORD", platformUserId: discordUser.id, username: discordUser.username });
+  if (!readiness.ok) {
+    await interaction.editReply({ content: readiness.message, embeds: [], components: [] });
+    return;
+  }
+  const product = readiness.product;
+  const baseAmount = readiness.salePrice;
+  const quotedPrice = await redis.get(`discord:quote:${interaction.message.id}`);
+  if (quotedPrice === null || Number(quotedPrice) !== baseAmount) {
+    const embed = new EmbedBuilder()
+      .setTitle("Konfirmasi Harga Terbaru")
+      .setDescription("Periksa harga terbaru sebelum melanjutkan pembayaran ya!")
+      .addFields(
+        { name: "Game", value: product.brand },
+        { name: "Item", value: stripBrandPrefix(product.brand, product.itemName) },
+        { name: "Harga", value: formatRupiah(baseAmount) },
+        { name: "User ID", value: gameServerId ? `${gameUserId} (Server: ${gameServerId})` : gameUserId },
+      );
+    const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
+      new ButtonBuilder().setCustomId(interaction.customId).setLabel("Konfirmasi harga terbaru").setStyle(ButtonStyle.Primary),
+      new ButtonBuilder().setCustomId("topup_cancel").setLabel("Batal").setStyle(ButtonStyle.Danger),
+    );
+    await redis.set(`discord:quote:${interaction.message.id}`, String(baseAmount), "EX", 600);
+    await interaction.editReply({ content: "", embeds: [embed], components: [row] });
+    return;
+  }
 
   let pointDiscount = 0;
   if (pointsToRedeem > 0) {
@@ -375,31 +390,6 @@ export async function handleTopupButton(
   }
 
   const finalAmount = Math.max(baseAmount - pointDiscount, 0);
-
-  // Cek saldo Digiflazz sebelum buat invoice
-  if (finalAmount > 0) {
-    try {
-      const { balance } = await getBalance();
-      if (balance < finalAmount) {
-        await interaction.editReply({
-          content: "😔 Maaf, layanan top up sedang tidak tersedia saat ini. Coba lagi dalam beberapa saat ya!",
-          embeds: [],
-          components: [],
-        });
-        void notifyAdminInsufficientBalance(
-          "DISCORD",
-          discordUser.id,
-          discordUser.username,
-          product.brand,
-          product.itemName,
-          finalAmount,
-        ).catch(() => null);
-        return;
-      }
-    } catch {
-      // Jika cek saldo gagal, tetap lanjut — jangan blok user karena error internal
-    }
-  }
 
   // Buat order + invoice
   let order;
@@ -416,19 +406,20 @@ export async function handleTopupButton(
       discordGuildId: interaction.guildId,
     });
 
-    invoice = await createInvoice({
-      merchantOrderId: order.paymentRef!,
-      amount: finalAmount,
-      itemName: product.itemName,
-      customerName: discordUser.username,
-      customerEmail: `dc${discordUser.id}@yokmabar.app`,
-      paymentMethod: "QRIS",
-    });
-
-    await Promise.all([
-      setPaymentUrl(order.id, invoice.paymentUrl),
-      scheduleOrderExpiry(order.id),
-    ]);
+    if (finalAmount > 0) {
+      invoice = await createInvoice({
+        merchantOrderId: order.paymentRef!,
+        amount: finalAmount,
+        itemName: product.itemName,
+        customerName: discordUser.username,
+        customerEmail: `dc${discordUser.id}@yokmabar.app`,
+        paymentMethod: "QRIS",
+      });
+      await Promise.all([
+        setPaymentUrl(order.id, invoice.paymentUrl),
+        scheduleOrderExpiry(order.id),
+      ]);
+    }
   } catch (err) {
     console.error("[discord] createInvoice error:", err);
     await interaction.editReply({
@@ -441,10 +432,8 @@ export async function handleTopupButton(
 
   // ── Jika poin menutupi full harga, bypass Duitku ──────────────────────────
   if (finalAmount === 0) {
-    await Promise.all([
-      markAsPaid(order.id, "POINTS"),
-      enqueueOrderProcessing(order.id),
-    ]);
+    await markAsPaid(order.id, "POINTS");
+    await enqueueOrderProcessing(order.id);
     await interaction.editReply({
       content:
         `✅ **Order diproses!**\nOrder: \`#${order.paymentRef}\`\nItem: ${stripBrandPrefix(product.brand, product.itemName)}\n\nPembayaran menggunakan poin. Top up sedang diproses! 🚀`,
@@ -453,6 +442,8 @@ export async function handleTopupButton(
     });
     return;
   }
+
+  if (invoice === undefined) throw new Error("Invoice QRIS tidak tersedia");
 
   // Tampilkan tagihan dengan link button
   const payLink = new ButtonBuilder()

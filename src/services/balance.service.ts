@@ -1,4 +1,5 @@
 import { createHash } from "crypto";
+import { z } from "zod";
 import { config } from "../config.js";
 import { redis } from "../db/redis.js";
 
@@ -53,6 +54,7 @@ export async function getBalance(
 
   const response = await fetch(`${DIGIFLAZZ_BASE_URL}/cek-saldo`, {
     method: "POST",
+    signal: AbortSignal.timeout(15_000),
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       cmd: "deposit",
@@ -65,8 +67,8 @@ export async function getBalance(
     throw new Error(`Digiflazz cek-saldo error: HTTP ${response.status}`);
   }
 
-  const data = (await response.json()) as { data?: { deposit?: number } };
-  const balance = data.data?.deposit ?? 0;
+  const data = z.object({ data: z.object({ deposit: z.number().nonnegative() }) }).parse(await response.json());
+  const balance = data.data.deposit;
 
   const result: BalanceResult = {
     balance,
