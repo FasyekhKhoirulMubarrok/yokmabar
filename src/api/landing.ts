@@ -31,7 +31,7 @@ function landingLayout(title: string, description: string, body: string, path: s
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${title}">
   <meta name="twitter:description" content="${description}">
-  <link rel="icon" type="image/png" href="/images/logo-emblem.png">
+  <link rel="icon" type="image/png" href="/landing/favicon-yokmabar.png">
   <link rel="canonical" href="${APP_URL}${path}">
   <meta name="google-site-verification" content="ZZEuN4QjpnTx364LD2E4Lbnduea7QPB12gyg72Wsck4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -749,6 +749,7 @@ landing.get("/artikel/:slug", (c) => {
     article.description, articleDetail(article)));
 });
 landing.get("/landing/article-list.html", (c) => c.redirect("/artikel", 301));
+landing.get("/favicon.ico", (c) => c.redirect("/landing/favicon-yokmabar.png", 302));
 landing.get("/landing/index.html", (c) => c.redirect("/", 301));
 landing.get("/landing/", (c) => c.redirect("/", 301));
 landing.use("/landing/*", serveStatic({ root: "./public" }));
