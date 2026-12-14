@@ -1,0 +1,402 @@
+[
+  {
+    "slug": "riot-id",
+    "title": "How to Find Your Riot ID for VALORANT Top-Ups",
+    "description": "Panduan menemukan nama akun dan tag sebelum membeli VP.",
+    "game": "VALORANT",
+    "type": "Guide",
+    "tag": "VALORANT · Panduan",
+    "date": "2026-11-28",
+    "dateLabel": "28 Nov 2026",
+    "image": "/landing/valorant.jpg",
+    "alt": "Cuplikan permainan VALORANT",
+    "paragraphs": [
+      "Buka profil di Riot Client atau masuk ke pengaturan akun Riot. Catat nama dan tagline persis seperti yang ditampilkan, misalnya NamaPemain#1234.",
+      "Sebelum membeli VP, cocokkan kedua bagian Riot ID dengan akun VALORANT yang ingin kamu isi. Nama yang sama bisa dipakai oleh pemain lain dengan tagline berbeda.",
+      "Jika kamu bermain di lebih dari satu akun, buka profil dari sesi VALORANT yang aktif. Cara ini membantu saat nama akun utama dan akun cadangan mirip. Kalau baru mengganti Riot ID, ambil nama dan tagline langsung dari profil setiap kali melakukan top up agar catatan lama tidak ikut terbawa.",
+      "Perhatikan pemisah di antara nama dan tagline. Dalam contoh NamaPemain#1234, NamaPemain adalah nama yang tampil di game dan 1234 adalah taglinenya. Kalau formulir menyediakan dua kolom, masukkan tiap bagian sesuai label kolom. Kalau formulir meminta Riot ID lengkap, ikuti contoh penulisan yang ditampilkan.",
+      "Untuk membelikan VP kepada teman, minta ia mengirim Riot ID sebagai teks supaya kamu bisa menyalinnya. Bandingkan bagian sebelum dan sesudah tanda pagar dengan pesan temanmu. Saat memindahkan data secara manual, cek kembali angka yang bentuknya mirip huruf dan pastikan tidak ada spasi tambahan dari hasil salin.",
+      "Sebelum membayar, periksa Riot ID bersamaan dengan jumlah VP dan total transaksi. Bila ada satu bagian yang meragukan, kembali ke profil dan cocokkan lagi dengan ringkasan pesanan. Setelah pembayaran, buka akun yang sama untuk memeriksa saldo dan simpan referensi pesanan agar mudah ditemukan jika kamu perlu mengecek transaksi."
+    ]
+  },
+  {
+    "slug": "valorant-points",
+    "title": "How to Choose a VALORANT Points Package",
+    "description": "Kenali hal yang perlu diperiksa sebelum memilih jumlah VP.",
+    "game": "VALORANT",
+    "type": "Top-Up",
+    "tag": "VALORANT · Top up",
+    "date": "2026-11-28",
+    "dateLabel": "28 Nov 2026",
+    "image": "/landing/valorant.jpg",
+    "alt": "Cuplikan permainan VALORANT",
+    "paragraphs": [
+      "Lihat harga item yang ingin dibeli di toko dalam game dan cek saldo VP kamu. Selisih antara keduanya memberi gambaran jumlah VP yang perlu ditambahkan.",
+      "Bandingkan paket yang tersedia di bot YokMabar. Periksa jumlah VP, Riot ID, dan total pembayaran di ringkasan pesanan sebelum melanjutkan.",
+      "Misalnya, item pilihanmu seharga 1.775 VP dan saldo akunmu 450 VP. Kamu masih membutuhkan 1.325 VP. Gunakan selisih ini sebagai acuan saat membandingkan nominal paket. Periksa harga rupiah masing-masing pilihan dan hitung saldo yang akan tersisa apabila item tersebut dibeli.",
+      "Untuk yang membeli satu item, paket dengan total bayar terendah yang mencukupi biasanya mudah dijadikan patokan. Bila ada dua paket yang sama-sama terjangkau, pertimbangkan rencana pemakaian saldo sisanya. Catat item lain yang memang ingin dibeli dan bandingkan kebutuhan totalnya supaya keputusan tetap sesuai anggaran.",
+      "Perhatikan jumlah VP yang ditampilkan di setiap paket hingga tahap ringkasan. Jika paket mencantumkan bonus, baca bagaimana bonus itu dihitung dalam total. Gunakan jumlah akhir yang tercantum di ringkasan untuk memastikan saldo setelah top up cukup untuk item pilihanmu.",
+      "Sebelum membayar item yang sedang tampil di toko, cek lagi penawaran tersebut langsung di dalam game agar waktu pembeliannya sesuai rencanamu. Setelah top up selesai dan saldo masuk, pastikan saldo mencukupi, lalu buka kembali menu pembelian item. Simpan referensi pesanan bila perlu mencocokkan jumlah yang masuk."
+    ]
+  },
+  {
+    "slug": "valorant-komunikasi",
+    "title": "Communication Tips for VALORANT Players",
+    "description": "Cara membangun komunikasi yang jelas bersama tim.",
+    "game": "VALORANT",
+    "type": "Tips",
+    "tag": "VALORANT · Tips",
+    "date": "2026-11-28",
+    "dateLabel": "28 Nov 2026",
+    "image": "/landing/valorant.jpg",
+    "alt": "Cuplikan permainan VALORANT",
+    "paragraphs": [
+      "Sebut lokasi, jumlah lawan yang terlihat, dan arah pergerakannya. Contohnya, “Dua lawan di A Main, satu mundur.” Jika informasinya belum pasti, beri tahu tim bahwa itu perkiraan.",
+      "Setelah ronde selesai, gunakan waktu persiapan untuk menyepakati rencana berikutnya. Saat teman satu tim sedang clutch, beri ruang agar ia bisa mendengar langkah lawan.",
+      "Sepakati istilah lokasi yang dipahami semua orang. Saat bermain dengan tim baru, gunakan nama area yang mudah dikenali di peta dan tambahkan arah jika lokasi masih ambigu. Informasi seperti “satu terlihat dari pintu menuju site” memberi petunjuk arah tanpa meminta rekan menebak detail yang belum terlihat.",
+      "Ceritakan perubahan yang bisa memengaruhi keputusan tim. Bila dua lawan terlihat maju lalu salah satunya mundur, kabar kedua bisa mengubah pilihan antara bertahan dan rotasi. Saat melaporkan suara langkah, sebutkan bahwa kamu mendengarnya. Perbedaan antara melihat dan mendengar membantu rekan menilai seberapa yakin mereka bisa bertindak.",
+      "Gunakan waktu sebelum ronde untuk menyepakati tindakan sederhana. Salah satu pemain bisa mengusulkan area tujuan, pemain lain menyiapkan kemampuan yang dibutuhkan, dan tim menyepakati tanda untuk bergerak. Jika situasi berubah, berikan pembaruan singkat seperti “tahan dulu di sini” supaya semua orang bisa menyesuaikan ritmenya.",
+      "Setelah pertandingan, pilih satu ronde untuk dibahas. Periksa apakah informasi datang tepat waktu, apakah nama lokasi dipahami semua anggota, dan apakah ada beberapa pemain berbicara sekaligus. Coba satu perubahan di pertandingan berikutnya, misalnya menyebut lokasi sebelum menjelaskan gerakan lawan, lalu lihat apakah rekan lebih cepat merespons."
+    ]
+  },
+  {
+    "slug": "valorant-esports",
+    "title": "A Guide to VALORANT Esports Match Formats",
+    "description": "Panduan awal memahami ronde dan pertandingan kompetitif.",
+    "game": "VALORANT",
+    "type": "Esports",
+    "tag": "VALORANT · Esports",
+    "date": "2026-11-28",
+    "dateLabel": "28 Nov 2026",
+    "image": "/landing/valorant.jpg",
+    "alt": "Cuplikan permainan VALORANT",
+    "paragraphs": [
+      "Ronde adalah satu kesempatan bagi tim untuk menyerang atau bertahan. Skor ronde menentukan hasil di satu peta, lalu kemenangan peta menentukan hasil seri.",
+      "Lihat format yang diumumkan penyelenggara sebelum menonton. Dalam format best-of-three, tim pertama yang memenangkan dua peta memenangkan seri. Aturan pemilihan peta dan perpanjangan bisa berbeda antaracara.",
+      "Saat membuka siaran, cari skor seri dan skor peta yang sedang dimainkan. Jika papan skor menampilkan 1–0 untuk seri dan 6–4 untuk peta, tim yang unggul seri sudah memenangkan satu peta. Angka 6–4 menggambarkan peta yang sedang berjalan, sehingga hasil peta tersebut masih bisa berubah.",
+      "Dalam best-of-three, kemenangan pada dua peta pertama dapat langsung menyelesaikan seri dengan skor 2–0. Bila masing-masing tim memenangkan satu peta, peta ketiga menjadi penentu. Kalau kamu baru bergabung di tengah siaran, cek penanda peta yang sedang berlangsung untuk mengetahui seberapa dekat seri dengan akhir.",
+      "Daftar peta sebelum pertandingan juga memberi konteks untuk membaca strategi. Setelah penyelenggara menampilkan urutan peta, catat peta pembuka dan peta penentu jika ada. Saat berganti peta, lihat apakah tim mempertahankan cara bermain yang sama atau menyesuaikan pilihan agen dan tempo dengan arena berikutnya.",
+      "Untuk menonton dengan lebih mudah, coba ikuti satu tim selama beberapa ronde. Catat kapan tim tersebut berpindah arah, kapan bertahan, serta langkah yang diambil setelah gagal merebut area. Bila satu peta masuk perpanjangan, baca ketentuan acara untuk memahami kondisi kemenangan sebelum kembali fokus pada jalannya ronde."
+    ]
+  },
+  {
+    "slug": "valorant-skin",
+    "title": "How to Choose VALORANT Weapon Skins",
+    "description": "Hal yang bisa dipertimbangkan saat memilih tampilan senjata.",
+    "game": "VALORANT",
+    "type": "Skins",
+    "tag": "VALORANT · Skin",
+    "date": "2026-11-28",
+    "dateLabel": "28 Nov 2026",
+    "image": "/landing/valorant.jpg",
+    "alt": "Cuplikan permainan VALORANT",
+    "paragraphs": [
+      "Mulai dari senjata yang paling sering kamu gunakan. Jika tersedia, lihat pratinjau warna, animasi, dan suara skin untuk mengetahui apakah tampilannya cocok ketika dipakai bermain.",
+      "Bandingkan harga item satuan dan bundle dengan saldo VP kamu. Periksa isi paket dan detail varian sebelum menentukan pilihan.",
+      "Pikirkan bagaimana pilihanmu terlihat selama pertandingan. Model yang menarik ketika dilihat diam bisa terasa berbeda saat kamu berlari, mengisi ulang, atau mengarahkan bidikan. Jika pratinjau tersedia, lihat klip sampai selesai supaya tampilan ketika senjata digunakan masuk dalam pertimbanganmu.",
+      "Bandingkan dua pilihan pada senjata yang sama dengan kriteria sederhana, misalnya warna, suara, dan elemen yang terlihat ketika membidik. Kalau kamu menyukai tema tertentu, cek apakah tampilannya cocok dengan preferensimu di beberapa kondisi pencahayaan. Pratinjau juga membantu memilih antara varian yang sekilas tampak serupa.",
+      "Untuk bundle, catat item yang memang akan kamu pakai. Misalnya, jika kamu tertarik pada satu skin utama serta satu aksesori, bandingkan biaya memperoleh keduanya secara terpisah dengan biaya satu set jika keduanya bisa dibeli sendiri. Masukkan hanya item yang tersedia bagi kamu dalam perbandingan itu.",
+      "Setelah menentukan pilihan, cocokkan nama skin, senjata yang didukung, dan opsi yang tercantum pada layar pembelian. Lihat apakah varian yang kamu sukai memiliki ketentuan tambahan yang ditampilkan di game. Dengan begitu, kamu bisa menghitung kebutuhan dari detail item yang dipilih dan menyesuaikannya dengan saldo VP."
+    ]
+  },
+  {
+    "slug": "mobile-legends-id",
+    "title": "How to Find Your Mobile Legends ID",
+    "description": "Temukan User ID dan Zone ID sebelum melakukan top up.",
+    "game": "Mobile Legends",
+    "type": "Guide",
+    "tag": "Mobile Legends · Panduan",
+    "date": "2026-11-28",
+    "dateLabel": "28 Nov 2026",
+    "image": "/landing/mobile-legends.jpg",
+    "alt": "Cuplikan permainan Mobile Legends",
+    "paragraphs": [
+      "Buka Mobile Legends dan ketuk avatar untuk masuk ke profil. Di bagian informasi akun, cari User ID dan nomor dalam tanda kurung di sebelahnya, yaitu Zone ID.",
+      "Masukkan kedua nomor sesuai kolom yang diminta. Jika bot menampilkan nama akun untuk konfirmasi, cocokkan dengan profilmu sebelum membayar.",
+      "Jika baru berpindah akun, masuk ke profil dari lobi dan cocokkan nama yang tampil dengan akun tujuan. Nama profil membantu mengarahkan pencarian, sedangkan deretan angka di bagian informasi akun bisa disalin untuk pengisian. Langkah ini berguna ketika beberapa akun di perangkat yang sama memakai nama yang hampir serupa.",
+      "Pada contoh 123456789 (1234), bagian 123456789 adalah User ID dan 1234 adalah Zone ID. Jika formulir menyediakan kolom terpisah, isi satu bagian per kolom sesuai labelnya. Cocokkan kembali urutan kedua nomor dengan tampilan profil sebelum melanjutkan ke pemilihan jumlah Diamond.",
+      "Kalau top up dilakukan untuk teman, minta ia mengirim kedua nomor sebagai teks dengan nama kolomnya. Cara ini memudahkan kamu menyalin setiap bagian ke tempat yang sesuai. Jika data dikirim sebagai tangkapan layar, perbesar bagian profil dan baca angkanya secara berurutan dari kiri ke kanan.",
+      "Pada ringkasan pesanan, periksa kedua nomor bersama jumlah Diamond dan total bayar. Bila salah satu nomor tampak berbeda, kembali ke profil dan salin ulang dari sumbernya. Sesudah transaksi, simpan referensi pesanan dan cek saldo di akun tujuan agar kamu punya data yang bisa dibandingkan bila perlu."
+    ]
+  },
+  {
+    "slug": "mobile-legends-diamond",
+    "title": "How to Choose a Mobile Legends Diamond Package",
+    "description": "Kenali pilihan Diamond sesuai kebutuhan permainanmu.",
+    "game": "Mobile Legends",
+    "type": "Top-Up",
+    "tag": "Mobile Legends · Top up",
+    "date": "2026-11-28",
+    "dateLabel": "28 Nov 2026",
+    "image": "/landing/mobile-legends.jpg",
+    "alt": "Cuplikan permainan Mobile Legends",
+    "paragraphs": [
+      "Cek harga item atau event dalam game dan bandingkan dengan saldo Diamond kamu. Pilih paket yang menutup kekurangan sesuai anggaran.",
+      "Jika paket menampilkan bonus, baca syaratnya dan periksa jumlah yang tercantum di ringkasan pesanan. Pastikan User ID dan Zone ID sudah benar sebelum pembayaran.",
+      "Sebelum memilih nominal, tentukan apa yang ingin kamu beli dan hitung kekurangan dari saldo saat ini. Sebagai contoh, item seharga 500 Diamond dengan saldo 180 Diamond membutuhkan tambahan 320 Diamond. Jika kamu berencana mengambil lebih dari satu item, jumlahkan semua biaya yang terlihat di game terlebih dahulu.",
+      "Urutkan paket yang menutup kekurangan berdasarkan total bayarnya. Lalu lihat berapa Diamond yang tersisa setelah pembelian dalam game. Paket yang menyisakan saldo bisa sesuai jika kamu sudah punya rencana berikutnya, sedangkan kebutuhan satu item biasanya lebih mudah diukur dari paket yang mencukupi dengan biaya terendah.",
+      "Jika tujuannya mengikuti event, cek apakah biaya yang terlihat berlaku untuk satu tindakan atau untuk seluruh pilihan yang kamu incar. Baca juga kapan penawaran selesai dan syarat yang tampil untuk akunmu. Tetapkan anggaran berdasarkan biaya yang sudah jelas sebelum menambahkan Diamond.",
+      "Di tahap akhir, cocokkan nominal, jumlah yang akan diterima, kedua nomor akun, dan total bayar. Simpan referensi transaksi, lalu cek saldo ketika top up selesai. Kamu bisa membandingkan selisih saldo dengan jumlah yang tercantum di ringkasan sebelum memakai Diamond di toko atau event pilihanmu."
+    ]
+  },
+  {
+    "slug": "mobile-legends-role",
+    "title": "Understanding Roles in Mobile Legends",
+    "description": "Panduan awal memilih peran yang cocok untuk tim.",
+    "game": "Mobile Legends",
+    "type": "Tips",
+    "tag": "Mobile Legends · Tips",
+    "date": "2026-11-28",
+    "dateLabel": "28 Nov 2026",
+    "image": "/landing/mobile-legends.jpg",
+    "alt": "Cuplikan permainan Mobile Legends",
+    "paragraphs": [
+      "Coba beberapa peran di mode latihan dan perhatikan tugas yang paling nyaman kamu jalankan. Kamu bisa mulai dari menjaga lane, mengambil objektif bersama tim, atau membantu rekan lewat rotasi.",
+      "Siapkan lebih dari satu hero untuk peran yang kamu pilih. Saat draft, lihat pilihan tim dan diskusikan posisi sebelum mengunci hero.",
+      "Untuk mulai, pilih satu tugas yang ingin dilatih dalam beberapa pertandingan. Pemain yang menjaga lane bisa fokus memperhatikan pergerakan lawan dan waktu yang aman untuk membantu tim. Setelah pertandingan, ingat satu momen ketika meninggalkan lane membantu tim dan satu momen ketika keputusan itu perlu ditunda.",
+      "Kalau memilih peran yang banyak bergerak, gunakan peta untuk melihat rekan yang bisa dibantu dan jalur yang bisa dilalui bersama. Sebelum meninggalkan area, beri tanda tujuan agar tim tahu rencanamu. Saat objektif menjadi fokus, cek posisi rekan terdekat supaya tindakanmu sesuai dengan kesiapan tim.",
+      "Bangun pilihan hero cadangan dengan mencoba dua gaya yang terasa berbeda, misalnya hero yang nyaman menjaga jarak dan hero yang lebih nyaman mendekat. Latih cara mundur ketika dukungan tim belum siap. Pengalaman ini memudahkan kamu menyesuaikan hero dengan susunan tim saat solusi pertama tidak tersedia.",
+      "Setelah beberapa game, gunakan pengalaman sendiri untuk memilih peran yang ingin ditekuni. Perhatikan apakah kamu lebih nyaman mengatur pergerakan rekan, menjaga posisi, atau memanfaatkan peluang saat lawan lengah. Sepakati peran dengan tim sebelum pertandingan berikutnya dan pertahankan satu fokus latihan agar perkembangannya mudah terlihat."
+    ]
+  },
+  {
+    "slug": "mobile-legends-esports",
+    "title": "Understanding Mobile Legends Matches",
+    "description": "Istilah dasar untuk mengikuti pertandingan kompetitif.",
+    "game": "Mobile Legends",
+    "type": "Esports",
+    "tag": "Mobile Legends · Esports",
+    "date": "2026-11-28",
+    "dateLabel": "28 Nov 2026",
+    "image": "/landing/mobile-legends.jpg",
+    "alt": "Cuplikan permainan Mobile Legends",
+    "paragraphs": [
+      "Saat menonton, perhatikan bagaimana tim mengatur rotasi, menjaga turret, dan menyiapkan perebutan objektif. Keunggulan jumlah eliminasi bisa berubah jika lawan berhasil menguasai peta.",
+      "Cek format seri dan jadwal dari penyelenggara. Perhatikan draft tiap game untuk melihat bagaimana tim menyesuaikan strategi berdasarkan pertandingan sebelumnya.",
+      "Ambil satu momen sebelum perebutan objektif untuk melihat persiapan kedua tim. Perhatikan siapa yang datang lebih dulu, siapa yang masih berada di lane, dan jalur mana yang dijaga. Susunan posisi itu bisa menjelaskan mengapa satu tim memilih maju sementara lawannya menunggu kesempatan berikutnya.",
+      "Pisahkan pengamatan terhadap eliminasi dan perubahan posisi di peta. Setelah pertarungan, lihat apakah tim pemenang bergerak menuju turret, mengambil objektif, atau kembali merapikan lane. Satu eliminasi bisa lebih mudah dipahami ketika kamu mengikuti apa yang berhasil dilakukan tim dengan waktu dan ruang yang mereka peroleh.",
+      "Di fase draft, catat dua atau tiga hero yang menarik perhatianmu. Selama pertandingan, lihat bagaimana pilihan itu dipakai ketika tim menekan lane maupun saat bertahan. Setelah game berikutnya dimulai, perhatikan apakah perubahan pilihan hero turut mengubah cara tim mengambil inisiatif.",
+      "Jika bergabung di tengah siaran, cek game yang sedang dimainkan serta kedudukan seri sebelum menilai peluang kedua tim. Setelah hasil satu game diumumkan, ulangi satu cuplikan penting dan amati apa yang terjadi beberapa detik sebelumnya. Gerak awal sering memberi petunjuk yang terlewat ketika perhatian tertuju pada pertarungan."
+    ]
+  },
+  {
+    "slug": "mobile-legends-skin",
+    "title": "Tips for Choosing a Skin for Your Favorite Hero",
+    "description": "Pertimbangan sebelum menentukan skin untuk hero andalan.",
+    "game": "Mobile Legends",
+    "type": "Skins",
+    "tag": "Mobile Legends · Skin",
+    "date": "2026-11-28",
+    "dateLabel": "28 Nov 2026",
+    "image": "/landing/mobile-legends.jpg",
+    "alt": "Cuplikan permainan Mobile Legends",
+    "paragraphs": [
+      "Buka daftar skin untuk hero favoritmu dan lihat model serta efek yang ditampilkan. Pilih skin yang tampilannya paling kamu sukai di dalam permainan.",
+      "Periksa cara perolehannya dan biaya yang ditampilkan di dalam game. Jika skin terkait event, baca syarat serta durasinya sebelum memakai Diamond.",
+      "Mulai dari hero yang sering dipilih saat mabar. Buka beberapa opsi yang kamu sukai dan perhatikan perbedaan model, warna, serta efek yang diperlihatkan. Kalau ada pratinjau ketika hero bergerak, gunakan kesempatan itu untuk menilai tampilan pada jarak yang mendekati pengalaman bermain.",
+      "Untuk membandingkan dua skin dengan tema serupa, lihat detail yang paling sering terlihat selama pertandingan. Efek skill, keterbacaan animasi, dan warna model bisa lebih berpengaruh pada pengalaman sehari-hari daripada gambar di halaman koleksi. Pilih satu atau dua kriteria yang paling penting bagimu agar perbandingan lebih jelas.",
+      "Periksa jalur perolehan tiap pilihan. Bila satu skin tersedia langsung dan yang lain tampil di event, baca persyaratan keduanya. Cek biaya yang terlihat, langkah yang harus diselesaikan, dan batas waktunya jika ada. Simpan satu pilihan cadangan bila jalur untuk skin pertama kurang sesuai dengan anggaran.",
+      "Ketika sudah siap, buka kembali halaman hero dan cocokkan nama skin dengan pilihanmu. Jika ada beberapa penawaran yang tampak serupa, cek item yang tertulis di ringkasan dan lihat apakah isi tambahannya memang ingin kamu gunakan. Konfirmasi pilihan setelah harga dan cara perolehannya jelas."
+    ]
+  },
+  {
+    "slug": "genshin-uid",
+    "title": "How to Find Your Genshin Impact UID",
+    "description": "Temukan UID akun dan pastikan server yang kamu gunakan.",
+    "game": "Genshin Impact",
+    "type": "Guide",
+    "tag": "Genshin Impact · Panduan",
+    "date": "2026-11-28",
+    "dateLabel": "28 Nov 2026",
+    "image": "/landing/genshin-impact.jpg",
+    "alt": "Cuplikan permainan Genshin Impact",
+    "paragraphs": [
+      "Buka menu profil Genshin Impact atau lihat UID yang tertera di layar permainan. Salin angka lengkapnya untuk menghindari kesalahan saat mengetik.",
+      "Periksa server yang kamu gunakan ketika masuk ke game. Cocokkan UID, server, dan akun yang ingin diisi saat bot menampilkan ringkasan pesanan.",
+      "Kalau kamu punya beberapa akun atau bermain di lebih dari satu perangkat, masuk ke sesi yang ingin diisi sebelum menyalin UID. Cocokkan nama karakter atau profil yang tampil dengan akun tujuan. Setelah itu, ambil UID dari tampilan game agar nomor yang kamu gunakan sesuai dengan sesi yang baru diperiksa.",
+      "Catat UID sebagai satu deret angka. Saat memindahkan data secara manual, bandingkan angka pertama dan terakhir, lalu baca bagian tengah dalam potongan pendek agar mudah menemukan salah ketik. Jika ada kolom server, ambil nama server dari layar pemilihan yang kamu gunakan untuk masuk ke akun tersebut.",
+      "Untuk mengisi akun teman, minta ia mengirim UID dan nama server sebagai dua baris terpisah. Kamu bisa menyalin UID ke kolomnya dan memilih server berdasarkan pesan yang sama. Jika ada keraguan, minta temanmu membuka profil dari sesi aktif dan mengonfirmasi angka sebelum pesanan dilanjutkan.",
+      "Di ringkasan pesanan, bandingkan UID dan server dengan catatanmu, lalu cek jumlah yang dipilih dan total pembayaran. Setelah transaksi selesai, buka kembali server tujuan dan periksa saldo. Simpan referensi pesanan bersama catatan UID dan server bila kamu perlu meninjau transaksi tersebut."
+    ]
+  },
+  {
+    "slug": "genshin-genesis-crystals",
+    "title": "A Guide to Genesis Crystals",
+    "description": "Kenali mata uang game sebelum melakukan top up.",
+    "game": "Genshin Impact",
+    "type": "Top-Up",
+    "tag": "Genshin Impact · Top up",
+    "date": "2026-11-28",
+    "dateLabel": "28 Nov 2026",
+    "image": "/landing/genshin-impact.jpg",
+    "alt": "Cuplikan permainan Genshin Impact",
+    "paragraphs": [
+      "Lihat detail item di toko dalam game untuk memastikan mata uang yang dipakai. Bandingkan harga item itu dengan saldo Genesis Crystals yang kamu miliki.",
+      "Sebelum top up, pastikan paket dan server yang dipilih benar. Jika ada bonus yang ditampilkan, periksa syaratnya di game dan di ringkasan pesanan.",
+      "Mulai dari layar item yang ingin kamu peroleh. Catat jumlah yang dibutuhkan dan baca petunjuk pada layar tersebut. Jika ada pilihan penukaran, periksa jumlah dan mata uang hasilnya di game supaya perhitunganmu sesuai dengan cara pembelian yang akan digunakan.",
+      "Bandingkan kebutuhan akhir dengan saldo yang relevan. Sebagai ilustrasi, jika kebutuhan tambahan yang sudah kamu hitung setara dengan 650 Genesis Crystals, cari paket yang mencukupi angka itu. Perhatikan total harga dan saldo yang akan tersisa, terutama jika tujuanmu hanya membeli satu item.",
+      "Bila paket terlihat menawarkan jumlah tambahan, cek apakah kondisi yang ditampilkan berlaku untuk akunmu. Baca ringkasan pesanan sampai jumlah yang akan diterima terlihat jelas. Gunakan angka yang tertera untuk perhitungan akhir, dan sesuaikan pilihan jika jumlahnya berbeda dari perkiraan awal.",
+      "Setelah memilih paket, cocokkan akun, server, dan jumlah pesanan sebelum membayar. Jika pembelian item mengharuskan beberapa langkah, periksa saldo sesudah top up terlebih dahulu, lalu ikuti tampilan di game. Simpan referensi transaksi hingga kamu selesai mengecek hasil pengisian dan pembelian yang direncanakan."
+    ]
+  },
+  {
+    "slug": "genshin-teyvat",
+    "title": "A Beginner’s Guide to Exploring Teyvat",
+    "description": "Tips sederhana untuk memulai petualangan bersama tim.",
+    "game": "Genshin Impact",
+    "type": "Tips",
+    "tag": "Genshin Impact · Tips",
+    "date": "2026-11-28",
+    "dateLabel": "28 Nov 2026",
+    "image": "/landing/genshin-impact.jpg",
+    "alt": "Cuplikan permainan Genshin Impact",
+    "paragraphs": [
+      "Ikuti quest yang tersedia untuk berkenalan dengan mekanik permainan. Saat menjelajah, membuka titik teleportasi yang kamu lewati bisa membantu ketika kembali ke wilayah tersebut.",
+      "Coba susunan tim yang terasa nyaman untuk bertarung dan menjelajah. Fokuskan peningkatan awal pada karakter yang paling sering kamu gunakan.",
+      "Untuk sesi eksplorasi pertama, pilih satu tujuan yang jelas, misalnya menyelesaikan quest aktif atau membuka jalur menuju lokasi yang sudah terlihat. Periksa peta sebelum berangkat agar kamu tahu arah jalan dan tempat kembali. Ketika menemukan lokasi menarik di luar rute, kamu bisa mencatatnya untuk sesi berikutnya.",
+      "Jika perjalanan membawa kamu melewati area yang sulit dijangkau, cari rute yang lebih nyaman sebelum mencoba jalur langsung. Amati apakah jalan utama, lereng, atau titik teleportasi terdekat bisa mempersingkat perjalanan. Selama belajar wilayah baru, mengulang rute pendek membantu kamu mengenali penanda di peta dan di medan.",
+      "Susun tim dengan kebutuhan perjalanan yang paling sering muncul. Coba beberapa kombinasi dan perhatikan siapa yang nyaman digunakan menghadapi musuh, siapa yang membantu ketika tim perlu bertahan, dan siapa yang kemampuannya cocok untuk teka-teki yang kamu temui. Kamu bisa menyesuaikannya setiap kali berpindah tujuan.",
+      "Berikan ruang untuk singgah tanpa kehilangan arah. Misalnya, setelah menyelesaikan quest, cek jalur di sekitarnya, coba satu tantangan yang terlihat, lalu kembali ke titik teleportasi terdekat. Catat tempat yang ingin dikunjungi ulang agar waktu bermain berikutnya bisa langsung dimulai dari tujuan yang sudah dipilih."
+    ]
+  },
+  {
+    "slug": "genshin-elemen",
+    "title": "Understanding Team Composition and Elements",
+    "description": "Pahami dasar kerja sama karakter dalam satu tim.",
+    "game": "Genshin Impact",
+    "type": "Characters",
+    "tag": "Genshin Impact · Karakter",
+    "date": "2026-11-28",
+    "dateLabel": "28 Nov 2026",
+    "image": "/landing/genshin-impact.jpg",
+    "alt": "Cuplikan permainan Genshin Impact",
+    "paragraphs": [
+      "Perhatikan elemen dan fungsi setiap karakter. Coba satu karakter yang memberi efek elemen, lalu ganti ke karakter lain untuk melihat reaksi yang muncul.",
+      "Uji rotasi yang sama beberapa kali. Perhatikan kapan skill tersedia kembali dan apakah tim membutuhkan dukungan seperti pemulihan atau perlindungan.",
+      "Mulai dengan pasangan karakter dan perhatikan apa yang terjadi saat kemampuan mereka digunakan bergantian. Gunakan kemampuan karakter pertama, lihat efek yang muncul pada lawan, lalu aktifkan kemampuan karakter kedua. Coba urutan sebaliknya di situasi serupa untuk melihat apakah perbedaan urutan memengaruhi hasil yang kamu rasakan.",
+      "Setelah menemukan pasangan yang nyaman, tentukan peran dua slot berikutnya berdasarkan kendala yang muncul saat bermain. Kalau serangan sering terputus, coba karakter yang membantu tim bertahan. Bila kemampuan utama belum siap saat kamu membutuhkannya, atur kembali urutan pemakaian dan gunakan waktu jeda untuk berpindah posisi.",
+      "Latih satu rotasi singkat yang bisa kamu ingat tanpa terus melihat menu. Misalnya, siapkan satu kemampuan pendukung, aktifkan kemampuan elemen berikutnya, lalu beri waktu pada karakter yang ingin kamu gunakan lebih lama. Periksa kapan kemampuan pertama siap lagi sebelum memutuskan untuk mengulang rangkaian.",
+      "Uji komposisi di lebih dari satu situasi. Tim yang terasa nyaman menghadapi satu lawan bisa membutuhkan urutan berbeda saat menghadapi beberapa lawan sekaligus. Catat bagian yang paling sering membuat rotasi terhenti, ganti satu karakter atau satu langkah, lalu coba kembali supaya efek perubahan mudah dinilai."
+    ]
+  },
+  {
+    "slug": "genshin-kostum",
+    "title": "A Guide to Character Outfits in Genshin Impact",
+    "description": "Kenali opsi kostum karakter dan cara memeriksanya di game.",
+    "game": "Genshin Impact",
+    "type": "Skins",
+    "tag": "Genshin Impact · Skin",
+    "date": "2026-11-28",
+    "dateLabel": "28 Nov 2026",
+    "image": "/landing/genshin-impact.jpg",
+    "alt": "Cuplikan permainan Genshin Impact",
+    "paragraphs": [
+      "Lihat kostum yang tersedia untuk karakter pilihanmu dan gunakan pratinjau untuk melihat detail tampilannya. Pastikan nama kostum dan karakter yang ditampilkan sesuai dengan pilihanmu.",
+      "Periksa cara memperoleh kostum serta syarat atau batas waktu yang tercantum. Jika tersedia di toko, lihat biaya dan mata uangnya sebelum membeli.",
+      "Pertimbangkan seberapa sering kamu memakai karakter tersebut untuk bertarung atau menjelajah. Buka pratinjau dan perhatikan detail pakaian dari beberapa sudut, seperti bentuk siluet, pilihan warna, dan aksesori. Jika kamu punya beberapa opsi, bandingkan pada karakter yang sama agar perbedaan tampilannya lebih mudah terlihat.",
+      "Catat cara memperoleh masing-masing kostum yang kamu minati. Sebuah kostum yang ditampilkan melalui event bisa memiliki rangkaian tugas atau periode tertentu, sedangkan halaman toko menampilkan ketentuan pembeliannya sendiri. Gunakan ketentuan yang tertera untuk memperkirakan biaya atau waktu yang bisa kamu sediakan.",
+      "Jika pilihanmu tersedia lewat toko, cocokkan nama kostum dengan karakter sebelum menghitung kebutuhan saldo. Lalu baca rincian mata uang dan jumlah yang tercantum pada layar tersebut. Jika opsi pilihanmu diperoleh lewat aktivitas, cek tahap mana yang masih perlu diselesaikan dan pantau progres di menu terkait.",
+      "Untuk memilih di antara beberapa kostum, tentukan prioritas yang mudah dibandingkan, misalnya karakter yang paling sering dipakai dan desain yang paling disukai. Setelah kostum diperoleh, buka menu karakter lalu periksa apakah pilihan itu muncul di daftar kostum. Gunakan pratinjau sekali lagi sebelum menentukan tampilan yang ingin dipakai."
+    ]
+  },
+  {
+    "slug": "free-fire-id",
+    "title": "How to Find Your Free Fire Player ID",
+    "description": "Temukan ID pemain agar top up masuk ke akun yang tepat.",
+    "game": "Free Fire",
+    "type": "Guide",
+    "tag": "Free Fire · Panduan",
+    "date": "2026-11-28",
+    "dateLabel": "28 Nov 2026",
+    "image": "/landing/free-fire.jpg",
+    "alt": "Cuplikan permainan Free Fire",
+    "paragraphs": [
+      "Buka Free Fire dan ketuk avatar untuk masuk ke profil pemain. Cari deretan angka Player ID atau UID dan salin nomor tersebut sesuai yang tampil.",
+      "Masukkan nomor itu saat top up. Jika nama akun muncul di ringkasan pesanan, cocokkan dengan profilmu sebelum konfirmasi.",
+      "Jika kamu baru berpindah akun, cek nama yang tampil di lobi sebelum masuk ke profil. Setelah akun tujuan terbuka, ambil Player ID dari halaman tersebut. Langkah ini memudahkan pencocokan ketika dua akun punya nama panggilan yang serupa atau ketika perangkat dipakai bergantian.",
+      "Periksa nomor setelah menyalinnya ke formulir. Fokus pada angka pertama dan terakhir, lalu bandingkan bagian tengah dengan tampilan di game. Nama panggilan membantu menemukan profil yang dimaksud, sedangkan kolom Player ID diisi dengan deretan angka yang ditampilkan pada profil.",
+      "Jika top up ditujukan untuk teman, mintalah nomor dalam bentuk teks agar mudah disalin. Saat menerima tangkapan layar, pastikan area Player ID terlihat lengkap dan tidak terpotong. Bandingkan nomor di ringkasan dengan yang ia kirim, terutama bila pesan berisi informasi dari beberapa akun.",
+      "Sebelum membayar, baca Player ID, jumlah Diamond, dan total biaya dalam satu kali pengecekan. Jika ada ketidaksesuaian, perbaiki datanya dari halaman profil lalu periksa ulang. Setelah pesanan selesai, buka akun dengan Player ID yang sama dan cek saldo Diamond serta simpan referensi transaksi."
+    ]
+  },
+  {
+    "slug": "free-fire-diamond",
+    "title": "How to Choose a Free Fire Diamond Package",
+    "description": "Kenali kebutuhanmu sebelum memilih nominal Diamond.",
+    "game": "Free Fire",
+    "type": "Top-Up",
+    "tag": "Free Fire · Top up",
+    "date": "2026-11-28",
+    "dateLabel": "28 Nov 2026",
+    "image": "/landing/free-fire.jpg",
+    "alt": "Cuplikan permainan Free Fire",
+    "paragraphs": [
+      "Cek biaya item, bundle, atau event yang ingin kamu ikuti di dalam game. Bandingkan biaya itu dengan saldo Diamond kamu sebelum memilih nominal isi ulang.",
+      "Baca detail paket yang ditampilkan dan periksa Player ID serta total bayar pada ringkasan pesanan.",
+      "Tentukan satu tujuan utama agar mudah membandingkan paket. Misalnya, jika kebutuhanmu 600 Diamond dan saldo akun 225 Diamond, kamu memerlukan tambahan 375 Diamond. Tulis jumlah tersebut sebagai patokan, lalu masukkan biaya item lain hanya jika memang sudah direncanakan.",
+      "Bandingkan paket yang memenuhi kebutuhan dengan melihat total harga dan saldo sisa setelah item dibeli. Jika beberapa paket mencukupi, pertimbangkan apakah sisa Diamond akan digunakan segera atau cukup memilih biaya terendah. Pendekatan ini membantu saat nominal paket yang tersedia tidak persis sama dengan kekurangan saldo.",
+      "Untuk event, baca cara memperoleh hadiah dan periksa apakah biaya yang ditampilkan berlaku untuk satu tahap atau seluruh rangkaian. Jika rincian hanya menunjukkan biaya awal, pahami langkah berikutnya sebelum menentukan batas pengeluaran. Gunakan informasi yang terlihat pada akun dan event yang sedang kamu buka.",
+      "Di ringkasan pesanan, cek Player ID, nominal, bonus jika ditampilkan, dan total pembayaran. Setelah top up, bandingkan jumlah saldo dengan yang kamu harapkan sebelum kembali ke menu item. Simpan informasi pesanan dan cek lagi durasi penawaran agar pembelian di dalam game bisa dilakukan pada waktu yang direncanakan."
+    ]
+  },
+  {
+    "slug": "free-fire-squad",
+    "title": "Tips for Playing With a Squad in Free Fire",
+    "description": "Bangun koordinasi tim sejak awal pertandingan.",
+    "game": "Free Fire",
+    "type": "Tips",
+    "tag": "Free Fire · Tips",
+    "date": "2026-11-28",
+    "dateLabel": "28 Nov 2026",
+    "image": "/landing/free-fire.jpg",
+    "alt": "Cuplikan permainan Free Fire",
+    "paragraphs": [
+      "Tentukan titik mendarat bersama dan tetap dalam jarak yang memungkinkan kalian saling membantu. Bagikan informasi tentang posisi lawan atau perlengkapan penting secara singkat.",
+      "Saat zona berubah, pilih rute bersama dan cek posisi anggota tim sebelum bergerak. Jika perlu berpencar, sepakati titik berkumpul berikutnya.",
+      "Sebelum mendarat, pilih area yang bisa dijangkau seluruh anggota dan tentukan lokasi cadangan jika titik pertama terlalu ramai. Masing-masing pemain bisa memberi tanda bangunan yang dituju agar pembagian area lebih jelas. Setelah menemukan perlengkapan, gunakan titik kumpul yang sudah disepakati untuk menyatukan tim kembali.",
+      "Bagi informasi dengan format singkat yang mudah dikenali. Sebutkan arah atau penanda yang terlihat bersama, lalu jelaskan apakah tim perlu bergerak, menunggu, atau mencari jalur lain. Jika menemukan perlengkapan untuk rekan, beri penanda lokasi dan sampaikan siapa yang paling mungkin membutuhkan barang tersebut.",
+      "Sebelum rotasi, cek apakah semua anggota siap meninggalkan area. Pemain yang sudah berada di depan bisa menandai jalur, sementara anggota lain mengabarkan bila masih tertinggal. Jika situasi di depan berubah, tentukan lokasi sementara yang bisa dijangkau bersama dan gunakan kesempatan itu untuk menyepakati rute berikutnya.",
+      "Setelah pertandingan, bahas satu keputusan yang sempat membuat tim terpisah. Amati kapan informasi diberikan dan apakah semua anggota sempat merespons. Untuk game berikutnya, coba satu kebiasaan yang mudah diingat, seperti meminta konfirmasi singkat sebelum berpindah area. Nilai hasilnya dari seberapa konsisten tim bisa bergerak bersama."
+    ]
+  },
+  {
+    "slug": "free-fire-turnamen",
+    "title": "A Guide to Free Fire Tournament Formats",
+    "description": "Panduan awal mengikuti pertandingan battle royale.",
+    "game": "Free Fire",
+    "type": "Esports",
+    "tag": "Free Fire · Esports",
+    "date": "2026-11-28",
+    "dateLabel": "28 Nov 2026",
+    "image": "/landing/free-fire.jpg",
+    "alt": "Cuplikan permainan Free Fire",
+    "paragraphs": [
+      "Dalam pertandingan battle royale, lihat bagaimana penyelenggara menghitung poin dari posisi akhir dan eliminasi. Skema poin ini membantu menjelaskan pilihan strategi tiap tim.",
+      "Baca aturan turnamen sebelum mengikuti seri. Jumlah pertandingan, sistem peringkat, dan aturan penentu seri bisa berbeda antarpenyelenggara.",
+      "Mulai dengan mencari tabel klasemen dan jumlah pertandingan dalam satu rangkaian. Peringkat akhir dari pertandingan yang sedang disiarkan menggambarkan hasil satu ronde. Untuk membaca posisi keseluruhan, perhatikan bagaimana poin dari beberapa pertandingan dijumlahkan dan berapa banyak kesempatan yang masih tersisa.",
+      "Amati perbedaan antara poin penempatan dan poin eliminasi. Contohnya, satu tim bisa bertahan lebih lama, sementara tim lain mengumpulkan lebih banyak eliminasi. Dampaknya pada klasemen bergantung pada pembagian poin acara. Coba bandingkan kedudukan kedua tim sebelum dan sesudah satu pertandingan untuk melihat pengaruh keduanya.",
+      "Di akhir seri, cek aturan penentu seri bila beberapa tim memiliki total yang sama. Perhatikan apakah penyelenggara menggunakan urutan kriteria tertentu dan baca cara penerapannya. Informasi ini membantu ketika papan klasemen berubah meski angka total beberapa tim terlihat sama.",
+      "Saat mengikuti siaran, pilih satu atau dua tim dan catat pilihan mereka sepanjang beberapa pertandingan. Lihat apakah kedudukan sementara berkaitan dengan perubahan cara mereka bergerak atau memilih pertarungan di game berikutnya. Setelah rangkaian berakhir, gunakan klasemen dan aturan acara untuk meninjau bagaimana tiap hasil berkontribusi pada peringkat akhir."
+    ]
+  },
+  {
+    "slug": "free-fire-bundle",
+    "title": "Tips for Choosing a Free Fire Bundle",
+    "description": "Temukan tampilan karakter yang sesuai gaya bermainmu.",
+    "game": "Free Fire",
+    "type": "Skins",
+    "tag": "Free Fire · Skin",
+    "date": "2026-11-28",
+    "dateLabel": "28 Nov 2026",
+    "image": "/landing/free-fire.jpg",
+    "alt": "Cuplikan permainan Free Fire",
+    "paragraphs": [
+      "Buka pratinjau bundle dan periksa item yang termasuk di dalamnya. Cocokkan warna serta tampilannya dengan kombinasi yang ingin kamu gunakan.",
+      "Baca cara memperoleh bundle dan periksa apakah ada batas waktu. Jika harus membeli lewat event, lihat syarat dan biaya yang ditampilkan sebelum menggunakan Diamond.",
+      "Mulai dengan tema yang ingin kamu pakai, misalnya pakaian bernuansa gelap atau kombinasi warna terang yang sesuai dengan koleksimu. Lihat pratinjau dari beberapa sudut jika tersedia. Perhatikan bagian yang paling sering terlihat pada tampilan karakter dan cocokkan dengan item yang biasa kamu gunakan.",
+      "Bandingkan daftar isi jika ada dua bundle yang terlihat serupa. Cek bagian pakaian dan aksesori satu per satu supaya kamu tahu apa yang akan diperoleh. Jika ingin memasangkan beberapa komponen dengan koleksi lama, lihat bagaimana warna dan bentuknya berpadu sebelum memilih satu paket.",
+      "Periksa metode perolehan yang tertera untuk masing-masing pilihan. Bila sebuah bundle tampil di toko, catat harga dan mata uang yang dipakai. Bila tersedia melalui event, baca tahapan dan kondisi hadiah yang tercantum, lalu hitung biaya yang bisa dipastikan sebelum menetapkan anggaran.",
+      "Setelah menemukan pilihan yang sesuai, cocokkan nama bundle dan daftar isinya dengan ringkasan akhir. Jika bundle memiliki batas waktu, cek periode yang tampil di game sebelum mengatur jadwal pembelian. Setelah item diterima, buka koleksi karakter dan coba kombinasi yang sudah kamu rencanakan."
+    ]
+  }
+]

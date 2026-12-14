@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import * as XLSX from "xlsx";
 import { db } from "../../db/client.js";
-import { applyEventPricing, eventAppliesToItem } from "../../services/event.service.js";
+import { applyEventPricing, findApplicableEvent, listActiveEvents } from "../../services/event.service.js";
 
 interface ProductRow {
   id: string;
@@ -15,21 +15,6 @@ interface ProductRow {
   isPopular: boolean;
   isDisrupted: boolean;
   displayOrder: number;
-}
-
-interface PriceEventRow {
-  id: string;
-  name: string;
-  scope: "ALL" | "BRAND" | "ITEMS";
-  scopeValue: string | null;
-  scopeItemCodes: string[];
-  isActive: boolean;
-  displayMarkupRate: number;
-  actualMarkupRate: number;
-  startAt: Date | null;
-  endAt: Date | null;
-  createdAt: Date;
-  updatedAt: Date;
 }
 
 const products = new Hono();
@@ -71,19 +56,11 @@ products.get("/list", async (c) => {
       where,
       orderBy: [{ brand: "asc" }, { category: "asc" }, { price: "asc" }],
     }),
-    db.priceEvent.findMany({
-      where: {
-        isActive: true,
-        AND: [
-          { OR: [{ startAt: null }, { startAt: { lte: new Date() } }] },
-          { OR: [{ endAt: null }, { endAt: { gt: new Date() } }] },
-        ],
-      },
-    }),
+    listActiveEvents(),
   ]);
 
   const result = (allProducts as ProductRow[]).map((p) => {
-    const event = findApplicableEvent(activeEvents as PriceEventRow[], p.brand, p.itemCode);
+    const event = findApplicableEvent(activeEvents, p.brand, p.itemCode);
     if (event !== null) {
       const pricing = applyEventPricing(p.basePrice, event);
       return {
@@ -110,15 +87,7 @@ products.get("/export", async (c) => {
       where,
       orderBy: [{ brand: "asc" }, { category: "asc" }, { price: "asc" }],
     }),
-    db.priceEvent.findMany({
-      where: {
-        isActive: true,
-        AND: [
-          { OR: [{ startAt: null }, { startAt: { lte: new Date() } }] },
-          { OR: [{ endAt: null }, { endAt: { gt: new Date() } }] },
-        ],
-      },
-    }),
+    listActiveEvents(),
   ]);
 
   const idr = (n: number) => `Rp ${n.toLocaleString("id-ID")}`;
@@ -131,7 +100,7 @@ products.get("/export", async (c) => {
   ];
 
   const rows = (allProducts as ProductRow[]).map((p, i) => {
-    const event = findApplicableEvent(activeEvents as PriceEventRow[], p.brand, p.itemCode);
+    const event = findApplicableEvent(activeEvents, p.brand, p.itemCode);
     if (event !== null) {
       const pricing = applyEventPricing(p.basePrice, event);
       return [
@@ -157,7 +126,7 @@ products.get("/export", async (c) => {
 
   // ── Sheet per brand ────────────────────────────────────────────────────────
   const typedProducts = allProducts as ProductRow[];
-  const typedEvents = activeEvents as PriceEventRow[];
+  const typedEvents = activeEvents;
   const brandMap = new Map<string, ProductRow[]>();
   for (const p of typedProducts) {
     if (!brandMap.has(p.brand)) brandMap.set(p.brand, []);
@@ -208,20 +177,5 @@ products.get("/export", async (c) => {
     },
   });
 });
-
-function findApplicableEvent(events: PriceEventRow[], brand: string, itemCode: string): PriceEventRow | null {
-  // Prioritaskan event ITEMS > BRAND > ALL
-  const byItems = events.find(
-    (e) => e.scope === "ITEMS" && eventAppliesToItem(e, itemCode),
-  );
-  if (byItems !== undefined) return byItems;
-
-  const byBrand = events.find(
-    (e) => e.scope === "BRAND" && e.scopeValue === brand,
-  );
-  if (byBrand !== undefined) return byBrand;
-
-  return events.find((e) => e.scope === "ALL") ?? null;
-}
 
 export default products;

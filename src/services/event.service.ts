@@ -126,3 +126,33 @@ export async function stopEvent(id: string): Promise<PriceEvent> {
 export async function deleteEvent(id: string): Promise<void> {
   await db.priceEvent.delete({ where: { id } });
 }
+
+export function listActiveEvents() {
+  const now = new Date();
+  return db.priceEvent.findMany({
+    where: {
+      isActive: true,
+      AND: [
+        { OR: [{ startAt: null }, { startAt: { lte: now } }] },
+        { OR: [{ endAt: null }, { endAt: { gt: now } }] },
+      ],
+    },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+  });
+}
+
+export function findApplicableEvent(events: PriceEvent[], brand: string, itemCode: string): PriceEvent | null {
+  // Prioritaskan event ITEMS > BRAND > ALL
+  const byItems = events.find(
+    (e) => e.scope === "ITEMS" && eventAppliesToItem(e, itemCode),
+  );
+  if (byItems !== undefined) return byItems;
+
+  const byBrand = events.find(
+    (e) => e.scope === "BRAND" && e.scopeValue === brand,
+  );
+  if (byBrand !== undefined) return byBrand;
+
+  return events.find((e) => e.scope === "ALL") ?? null;
+}
+

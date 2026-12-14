@@ -1,4 +1,8 @@
+import { readFileSync } from "node:fs";
+import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono } from "hono";
+import { renderPrices, renderTestimonials, escapeHtml } from "./landing-catalog.js";
+import articles from "./landing-articles.json";
 import { config } from "../config.js";
 
 const landing = new Hono();
@@ -6,37 +10,11 @@ const landing = new Hono();
 // ─── Shared ───────────────────────────────────────────────────────────────────
 
 const APP_NAME = config.APP_NAME ?? "YokMabar";
-const APP_URL = config.APP_URL ?? "https://yokmabar.com";
+const APP_URL = new URL(config.APP_URL).origin;
 const DISCORD_SERVER_URL = "https://discord.gg/QSbSBBQ3C8";
 const DISCORD_INVITE_URL = `https://discord.com/oauth2/authorize?client_id=${config.DISCORD_CLIENT_ID}&scope=bot+applications.commands&permissions=277025392640`;
 
-function discordDropdownBtn(): string {
-  return `
-<div class="discord-dropdown">
-  <button class="btn btn-dc" onclick="toggleDiscordDropdown(this)">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
-    Discord ▾
-  </button>
-  <div class="discord-dropdown-menu">
-    <a href="${DISCORD_SERVER_URL}" target="_blank" rel="noopener">
-      <span class="dd-icon">🎮</span>
-      <div class="dd-label">
-        <strong>Gabung Server YokMabar</strong>
-        <span>Bergabung ke komunitas gamer kami</span>
-      </div>
-    </a>
-    <a href="${DISCORD_INVITE_URL}" target="_blank" rel="noopener">
-      <span class="dd-icon">🤖</span>
-      <div class="dd-label">
-        <strong>Invite Bot ke Servermu</strong>
-        <span>Tambahkan YokMabar Bot ke server Discord-mu</span>
-      </div>
-    </a>
-  </div>
-</div>`;
-}
-
-function landingLayout(title: string, description: string, body: string): string {
+function landingLayout(title: string, description: string, body: string, path: string): string {
   return `<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -48,13 +26,13 @@ function landingLayout(title: string, description: string, body: string): string
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="${APP_URL}">
+  <meta property="og:url" content="${APP_URL}${path}">
   <meta property="og:image" content="${APP_URL}/images/logo-full.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${title}">
   <meta name="twitter:description" content="${description}">
   <link rel="icon" type="image/png" href="/images/logo-emblem.png">
-  <link rel="canonical" href="${APP_URL}">
+  <link rel="canonical" href="${APP_URL}${path}">
   <meta name="google-site-verification" content="ZZEuN4QjpnTx364LD2E4Lbnduea7QPB12gyg72Wsck4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -650,10 +628,10 @@ const NAV = `
 <nav id="main-nav">
   <a href="/" class="nav-logo"><img src="/images/logo-full.png" alt="${APP_NAME}" onerror="this.style.display='none'"></a>
   <ul class="nav-links">
-    <li><a href="/#platforms">Platform</a></li>
-    <li><a href="/#howto">Cara Pakai</a></li>
-    <li><a href="/#features">Fitur</a></li>
-    <li><a href="/#points">Poin</a></li>
+    <li><a href="/#about">Tentang</a></li>
+    <li><a href="/#cara">Cara Pakai</a></li>
+    <li><a href="/#game">Game</a></li>
+    <li><a href="/#price-list">Daftar Harga</a></li>
     <li><a href="/terms">Syarat</a></li>
     <li><a href="/privacy">Privasi</a></li>
   </ul>
@@ -668,8 +646,8 @@ const FOOTER = `
   <div class="footer-links">
     <a href="https://t.me/yokmabarbot" target="_blank" rel="noopener">Telegram</a>
     <a href="${DISCORD_SERVER_URL}" target="_blank" rel="noopener">Discord</a>
-    <a href="/#howto">Tutorial</a>
-    <a href="/#points">Poin</a>
+    <a href="/#cara">Tutorial</a>
+    <a href="/#price-list">Daftar Harga</a>
     <a href="/terms">Syarat</a>
     <a href="/privacy">Privasi</a>
   </div>
@@ -688,305 +666,102 @@ const FOOTER = `
 
 // ─── GET / — Landing Page ─────────────────────────────────────────────────────
 
-landing.get("/", (c) => {
-  const body = `
-${NAV}
+type Article = (typeof articles)[number];
 
-<section id="hero">
-  <div class="wrap">
-    <div>
-      <div class="hero-badge">⚡ Bot Top Up Game #1</div>
-      <div class="hero-emblem hero-emblem-desktop-hide">
-        <img src="/images/logo-emblem.png" alt="">
-      </div>
-      <h1 class="hero-title">Top Up Game<br><span class="y">Langsung Gas</span><br>dari Chat!</h1>
-      <p class="hero-desc">Tanpa buka web, tanpa install app. Top up Diamond, UC, VP, dan 100+ game — langsung dari <strong style="color:#fff">Telegram</strong>, <strong style="color:#fff">WhatsApp</strong>, atau <strong style="color:#fff">Discord</strong> kamu.</p>
-      <div class="hero-btns">
-        <a href="https://t.me/yokmabarbot" target="_blank" rel="noopener" class="btn btn-tg">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.01 9.476c-.147.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.332-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.462c.537-.194 1.006.13.873.746z"/></svg>
-          Telegram Bot
-        </a>
-        ${discordDropdownBtn()}
-        <a href="/#howto" class="btn btn-ghost">Cara Pakai →</a>
-      </div>
-      <div class="hero-stats fi vis">
-        <div class="hstat"><span class="hstat-num">100+</span><span class="hstat-lbl">Game</span></div>
-        <div class="hstat"><span class="hstat-num">&lt;5s</span><span class="hstat-lbl">Proses</span></div>
-        <div class="hstat"><span class="hstat-num">3</span><span class="hstat-lbl">Platform</span></div>
-      </div>
-    </div>
-    <div class="hero-right">
-      <div class="hero-big-bolt">
-        <div class="bolt-glow"></div>
-        <img src="/images/logo-emblem.png" alt="">
-        <div class="chip-float chip-1">🎉 Top up berhasil! +19 poin</div>
-        <div class="chip-float chip-2">⚡ Rp 19.000 · 86 Diamonds</div>
-        <div class="chip-float chip-3">🔒 Aman &amp; terpercaya</div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section id="platforms" class="alt">
-  <div class="wrap">
-    <div class="sh fi">
-      <div class="sh-tag">Platform</div>
-      <h2 class="sh-title">Top up di mana <span class="y">kamu nongkrong</span></h2>
-      <p class="sh-desc">YokMabar hadir di tiga platform chat favoritmu. Pilih yang paling nyaman.</p>
-    </div>
-    <div class="platform-grid">
-      <a href="https://t.me/yokmabarbot" target="_blank" rel="noopener" class="plat-card tg fi">
-        <div class="plat-icon tg">✈️</div>
-        <div class="plat-body">
-          <div class="plat-name">Telegram</div>
-          <p class="plat-desc">Inline keyboard, flow cepat. Ketik /topup dan selesai dalam hitungan detik.</p>
-          <span class="plat-tag tg">⚡ Paling Cepat</span>
-        </div>
-        <span class="plat-arrow">›</span>
-      </a>
-      <a href="${DISCORD_SERVER_URL}" target="_blank" rel="noopener" class="plat-card dc fi">
-        <div class="plat-icon dc">🎮</div>
-        <div class="plat-body">
-          <div class="plat-name">Discord</div>
-          <p class="plat-desc">Slash command /topup dengan autocomplete game dan nominal. Reply ephemeral.</p>
-          <span class="plat-tag dc">🎮 Buat Gamer</span>
-        </div>
-        <span class="plat-arrow">›</span>
-      </a>
-      <div class="plat-card wa fi">
-        <div class="plat-icon wa">💬</div>
-        <div class="plat-body">
-          <div class="plat-name">WhatsApp</div>
-          <p class="plat-desc">Menu bernomor yang simpel. Balas angka untuk memilih — cocok buat siapa saja.</p>
-          <span class="plat-tag wa">👥 Paling Mudah</span>
-        </div>
-        <span class="plat-arrow" style="color:var(--t3)">›</span>
-      </div>
-    </div>
-  </div>
-</section>
+const template = readFileSync("public/landing/index.html", "utf8").replaceAll(
+  "{{DISCORD_CLIENT_ID}}", encodeURIComponent(config.DISCORD_CLIENT_ID),
+);
+const [header = "", content = ""] = template.split("<!-- PAGE START -->");
+const [home = "", footer = ""] = content.split("<!-- PAGE END -->");
+if (!header || !home || !footer) throw new Error("Incomplete landing page template");
 
-<section id="howto">
-  <div class="wrap">
-    <div class="sh fi">
-      <div class="sh-tag">Tutorial</div>
-      <h2 class="sh-title">4 langkah, <span class="y">langsung selesai</span></h2>
-      <p class="sh-desc">Gak ribet, gak perlu daftar — langsung bisa top up dari Telegram kamu.</p>
-    </div>
-    <div class="steps-layout">
-      <div>
-        <div class="steps-tabs">
-          <div class="step-tab active" onclick="switchStep(0)"><span class="step-tab-num">1</span>Buka Bot</div>
-          <div class="step-tab" onclick="switchStep(1)"><span class="step-tab-num">2</span>Pilih Game</div>
-          <div class="step-tab" onclick="switchStep(2)"><span class="step-tab-num">3</span>User ID</div>
-          <div class="step-tab" onclick="switchStep(3)"><span class="step-tab-num">4</span>Bayar!</div>
-        </div>
-        <div class="step-panel active" id="sp-0">
-          <div class="step-card">
-            <div class="step-card-body">
-              <div class="step-num-badge">1</div>
-              <div class="step-title">Buka YokMabar Bot</div>
-              <p class="step-desc">Cari <strong style="color:#fff">@YokMabarBot</strong> di Telegram atau Discord. Klik Start atau ketik <strong style="color:var(--y)">/start</strong> untuk memulai.</p>
-            </div>
-            <div class="step-chat-preview">
-              <div class="sc-bub sc-bot">🎮 <span class="sc-hi">Halo! Selamat datang di YokMabar Bot!</span><br>Top up game kamu langsung dari chat. Yok, mulai! 👇</div>
-              <div class="sc-kb">
-                <div class="sc-row"><div class="sc-b y">🎮 Top Up</div><div class="sc-b">📋 Riwayat</div></div>
-                <div class="sc-row"><div class="sc-b">🎁 Poin Saya</div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="step-panel" id="sp-1">
-          <div class="step-card">
-            <div class="step-card-body">
-              <div class="step-num-badge">2</div>
-              <div class="step-title">Pilih Game &amp; Nominal</div>
-              <p class="step-desc">Tap game dari daftar populer, atau gunakan 🔍 untuk cari game lain. Lalu pilih nominal yang kamu mau.</p>
-            </div>
-            <div class="step-chat-preview">
-              <div class="sc-bub sc-user">🎮 Top Up</div>
-              <div class="sc-bub sc-bot">🎮 <span class="sc-hi">Pilih game:</span></div>
-              <div class="sc-kb">
-                <div class="sc-row"><div class="sc-b y">⚡ Mobile Legends</div></div>
-                <div class="sc-row"><div class="sc-b">🔥 Free Fire</div><div class="sc-b">🎯 PUBG</div></div>
-                <div class="sc-row"><div class="sc-b">🌸 Genshin Impact</div><div class="sc-b">💥 Valorant</div></div>
-                <div class="sc-row"><div class="sc-b b">🔍 Cari game lain...</div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="step-panel" id="sp-2">
-          <div class="step-card">
-            <div class="step-card-body">
-              <div class="step-num-badge">3</div>
-              <div class="step-title">Masukkan User ID</div>
-              <p class="step-desc">Ketik User ID game kamu. Untuk Mobile Legends, tambahkan Server ID dipisah spasi. Bot tampilkan konfirmasi dulu sebelum bayar.</p>
-            </div>
-            <div class="step-chat-preview">
-              <div class="sc-bub sc-user">86 Diamonds — Rp 19.000</div>
-              <div class="sc-bub sc-bot">🎮 <span class="sc-hi">Masukkan User ID kamu:</span><br><span style="color:#6b7c8d;font-size:11px">Contoh: 123456789 1234</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="step-panel" id="sp-3">
-          <div class="step-card">
-            <div class="step-card-body">
-              <div class="step-num-badge">4</div>
-              <div class="step-title">Bayar &amp; Langsung Gas!</div>
-              <p class="step-desc">Pilih QRIS, GoPay, OVO, atau Dana. Selesaikan pembayaran dalam 15 menit — Diamond/UC/VP masuk otomatis kurang dari 5 detik. 🚀</p>
-            </div>
-            <div class="step-chat-preview">
-              <div class="sc-bub sc-user">💳 QRIS</div>
-              <div class="sc-bub sc-bot">🎉 <span class="sc-hi">Top up berhasil!</span><br>86 Diamonds sudah masuk ke akun kamu! 🚀<br><span style="color:#4ADE80">+19 poin · Total: 369 poin</span></div>
-              <div class="sc-kb">
-                <div class="sc-row"><div class="sc-b y">🎮 Top Up Lagi</div><div class="sc-b">🏠 Menu Utama</div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="steps-right" style="display:none" id="steps-overview">
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <div class="step-overview-item" onclick="switchStep(0)" style="display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;cursor:pointer;border:1px solid rgba(255,170,0,0.2);background:var(--bg2);">
-            <div style="width:32px;height:32px;border-radius:9px;background:var(--y);color:#0A0A00;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;flex-shrink:0;">1</div>
-            <div><div style="font-size:15px;font-weight:800;margin-bottom:3px;">Buka YokMabar Bot</div><div style="font-size:13px;color:var(--t2)">Cari @YokMabarBot di Telegram atau Discord.</div></div>
-          </div>
-          <div class="step-overview-item" onclick="switchStep(1)" style="display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;cursor:pointer;border:1px solid var(--b);background:var(--bg3);">
-            <div style="width:32px;height:32px;border-radius:9px;background:var(--bg2);color:var(--t3);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;flex-shrink:0;">2</div>
-            <div><div style="font-size:15px;font-weight:800;color:var(--t2);margin-bottom:3px;">Pilih Game &amp; Nominal</div><div style="font-size:13px;color:var(--t3)">100+ game tersedia, tinggal tap.</div></div>
-          </div>
-          <div class="step-overview-item" onclick="switchStep(2)" style="display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;cursor:pointer;border:1px solid var(--b);background:var(--bg3);">
-            <div style="width:32px;height:32px;border-radius:9px;background:var(--bg2);color:var(--t3);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;flex-shrink:0;">3</div>
-            <div><div style="font-size:15px;font-weight:800;color:var(--t2);margin-bottom:3px;">Masukkan User ID</div><div style="font-size:13px;color:var(--t3)">Bot tampilkan konfirmasi dulu.</div></div>
-          </div>
-          <div class="step-overview-item" onclick="switchStep(3)" style="display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;cursor:pointer;border:1px solid var(--b);background:var(--bg3);">
-            <div style="width:32px;height:32px;border-radius:9px;background:var(--bg2);color:var(--t3);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;flex-shrink:0;">4</div>
-            <div><div style="font-size:15px;font-weight:800;color:var(--t2);margin-bottom:3px;">Bayar &amp; Langsung Gas!</div><div style="font-size:13px;color:var(--t3)">QRIS, GoPay, OVO, Dana — masuk &lt;5 detik.</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+function renderPage(path: string, title: string, description: string, body: string) {
+  return header.replace("{{TITLE}}", () => escapeHtml(title))
+    .replace("{{DESCRIPTION}}", () => escapeHtml(description))
+    .replace("{{CANONICAL}}", () => escapeHtml(APP_URL + path)) + body + footer;
+}
 
-<section id="features" class="alt">
-  <div class="wrap">
-    <div class="sh fi">
-      <div class="sh-tag">Keunggulan</div>
-      <h2 class="sh-title">Kenapa pilih <span class="y">YokMabar?</span></h2>
-    </div>
-    <div class="feat-grid">
-      <div class="feat-item fi"><div class="feat-ico">⚡</div><div><div class="feat-title">Super Cepat</div><p class="feat-desc">Proses top up rata-rata di bawah 5 detik. Langsung masuk ke akun game kamu tanpa nunggu manual.</p></div></div>
-      <div class="feat-item fi"><div class="feat-ico">🔒</div><div><div class="feat-title">Aman &amp; Terpercaya</div><p class="feat-desc">Supplier resmi Digiflazz. Payment via Midtrans — QRIS, GoPay, OVO, Dana dengan proteksi penuh.</p></div></div>
-      <div class="feat-item fi"><div class="feat-ico">🎮</div><div><div class="feat-title">100+ Game</div><p class="feat-desc">Mobile Legends, Free Fire, PUBG, Genshin Impact, Valorant, dan ratusan game lainnya tersedia.</p></div></div>
-      <div class="feat-item fi"><div class="feat-ico">🎁</div><div><div class="feat-title">Sistem Poin</div><p class="feat-desc">Tiap top up otomatis dapat poin. 200 poin = diskon Rp 1.000 — bot tawarkan langsung saat checkout.</p></div></div>
-      <div class="feat-item fi"><div class="feat-ico">📋</div><div><div class="feat-title">Riwayat Lengkap</div><p class="feat-desc">Lihat 5 transaksi terakhir kapan saja dengan /riwayat. Status order real-time di chat.</p></div></div>
-      <div class="feat-item fi"><div class="feat-ico">💬</div><div><div class="feat-title">3 Platform Chat</div><p class="feat-desc">Telegram, WhatsApp, Discord. Top up dari mana saja tanpa pindah aplikasi atau buka browser.</p></div></div>
-    </div>
-  </div>
-</section>
+function articlePath(article: Article) {
+  return "/artikel/" + encodeURIComponent(article.slug);
+}
 
-<section id="points">
-  <div class="wrap">
-    <div class="sh fi">
-      <div class="sh-tag">Sistem Poin</div>
-      <h2 class="sh-title">Makin sering top up, <span class="y">makin hemat.</span></h2>
-      <p class="sh-desc">Setiap transaksi otomatis mengumpulkan poin yang bisa ditukar jadi diskon.</p>
-    </div>
-    <div class="points-wrap">
-      <div class="points-card fi" id="points-card">
-        <div class="pc-top"><span class="pc-label">🎁 Contoh Poin Kamu</span><span class="pc-badge">Aktif</span></div>
-        <div class="pc-num">350</div>
-        <div class="pc-sub">dari 500 poin untuk reward berikutnya</div>
-        <div class="pc-bar-bg"><div class="pc-bar" id="pc-bar"></div></div>
-        <div class="pc-hint">Berlaku 90 hari · diperpanjang tiap transaksi baru</div>
-        <div class="pc-reward"><span>💰</span><span>Tukar 200 poin = hemat Rp 1.000 di transaksi berikutnya!</span></div>
-      </div>
-      <div class="points-rules">
-        <div class="pr fi"><div class="pr-ico">⚡</div><div><div class="pr-title">Dapat Poin Otomatis</div><p class="pr-desc">Setiap Rp 1.000 = 1 poin. Top up Rp 19.000 langsung dapat 19 poin setelah transaksi sukses.</p></div></div>
-        <div class="pr fi"><div class="pr-ico">💰</div><div><div class="pr-title">Tukar Jadi Diskon</div><p class="pr-desc">200 poin = diskon Rp 1.000. Bot otomatis menawarkan saat checkout jika saldo poin cukup.</p></div></div>
-        <div class="pr fi"><div class="pr-ico">🔄</div><div><div class="pr-title">Masa Berlaku Diperpanjang</div><p class="pr-desc">Poin berlaku 90 hari dan otomatis diperpanjang setiap kali kamu melakukan top up baru.</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
+function articleImage(article: Article) {
+  return `<img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.alt)}" loading="lazy" decoding="async">`;
+}
 
-<section id="testimonials" class="alt">
-  <div class="wrap">
-    <div class="sh fi">
-      <div class="sh-tag">Testimoni</div>
-      <h2 class="sh-title">Kata mereka yang <span class="y">sudah pakai</span></h2>
-      <p class="sh-desc">YokMabar dipercaya oleh ribuan gamer di seluruh Indonesia.</p>
-    </div>
-    <div class="testi-grid">
-      <div class="testi-card fi">
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-msg">"Gila cepet banget, baru bayar langsung diamondnya masuk. Gak perlu buka web segala — tinggal tap di Telegram selesai."</p>
-        <div class="testi-user"><div class="testi-avatar" style="background:#2b5278">😊</div><div><div class="testi-name">GamerXYZ</div><div class="testi-platform">via Telegram · Mobile Legends</div></div></div>
+function articleCard(article: Article) {
+  const titleId = "summary-" + escapeHtml(article.slug);
+  return `<article class="ym-card">
+    <a class="article-card-link" href="${articlePath(article)}" aria-labelledby="${titleId}">
+      <div class="cover article-cover">${articleImage(article)}</div>
+      <div class="card-body">
+        <span class="tag">${escapeHtml(article.tag)}</span>
+        <h3 id="${titleId}" lang="en">${escapeHtml(article.title)}</h3>
+        <p>${escapeHtml(article.description)}</p>
       </div>
-      <div class="testi-card fi">
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-msg">"/topup di Discord autocomplete gamenya langsung, isi User ID, pilih bayar — selesai. Ephemeral jadi gak keliatan orang lain. Mantap!"</p>
-        <div class="testi-user"><div class="testi-avatar" style="background:#404249">🎮</div><div><div class="testi-name">ProGamer99</div><div class="testi-platform">via Discord · Valorant</div></div></div>
-      </div>
-      <div class="testi-card fi">
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-msg">"Sistem poinnya bagus banget, udah tukar 3x. Lumayan hemat Rp 3.000 tiap bulan. Makin rajin top up sekarang hehe."</p>
-        <div class="testi-user"><div class="testi-avatar" style="background:#1a3a1a">🌸</div><div><div class="testi-name">GenshinFan</div><div class="testi-platform">via WhatsApp · Genshin Impact</div></div></div>
-      </div>
+    </a>
+  </article>`;
+}
+
+function articleDetail(article: Article) {
+  return `<article class="page active article-detail" aria-labelledby="article-title">
+    <div class="wrap">
+      <a class="ym-btn story-back" href="/artikel"><span class="story-back-arrow" aria-hidden="true">←</span> kembali</a>
+      <header class="story-header">
+        <h1 id="article-title" lang="en">${escapeHtml(article.title)}</h1>
+        <p class="story-caption">${escapeHtml(article.description)}</p>
+        <dl class="story-meta" lang="en">
+          <div><dt>Game</dt><dd>${escapeHtml(article.game)}</dd></div>
+          <div><dt>Type</dt><dd>${escapeHtml(article.type)}</dd></div>
+          <div><dt>Published</dt><dd><time datetime="${escapeHtml(article.date)}">${escapeHtml(article.dateLabel)}</time></dd></div>
+        </dl>
+      </header>
+      <figure class="story-media">${articleImage(article)}</figure>
+      <div class="story-description">${article.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join("\n")}</div>
     </div>
-  </div>
-</section>
+  </article>`;
+}
 
-<section id="cta">
-  <div class="wrap">
-    <span class="cta-icon">⚡</span>
-    <h2 class="cta-title">Yok, langsung <span class="y">gas</span><br>sekarang!</h2>
-    <p class="cta-desc">Top up game favoritmu dalam hitungan detik — langsung dari chat, tanpa ribet.</p>
-    <div class="cta-btns">
-      <a href="https://t.me/yokmabarbot" target="_blank" rel="noopener" class="btn btn-tg" style="font-size:16px;padding:15px 32px;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.01 9.476c-.147.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.332-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.462c.537-.194 1.006.13.873.746z"/></svg>
-        Mulai di Telegram
-      </a>
-      ${discordDropdownBtn()}
-    </div>
-    <p class="cta-note">Gratis · Tanpa daftar · Langsung top up</p>
-  </div>
-</section>
+const homepage = renderPage("/", "YokMabar — Top Up Straight From Chat",
+  "Top up game melalui Telegram dan Discord. Lihat daftar harga, tutorial, dan artikel YokMabar.", home);
+const articleList = readFileSync("public/landing/article-list.html", "utf8")
+  .replace("{{CARDS}}", () => articles.map(articleCard).join("\n"));
+const listing = renderPage("/artikel", "Articles — YokMabar",
+  "Panduan singkat sebelum top up dan kabar seputar game favoritmu.", articleList);
 
-${FOOTER}
-`;
-
-  return c.html(landingLayout(
-    `${APP_NAME} — Top Up Game Langsung dari Chat`,
-    "Top up Diamond, UC, VP, dan 100+ game langsung dari Telegram, WhatsApp, atau Discord. Tanpa buka web, tanpa install app. Cepat, aman, langsung gas!",
-    body,
-  ));
+landing.get("/", async (c) => {
+  const [prices, reviews] = await Promise.allSettled([renderPrices(), renderTestimonials()]);
+  if (prices.status === "rejected") console.error("[landing] Gagal memuat daftar harga", prices.reason);
+  if (reviews.status === "rejected") console.error("[landing] Gagal memuat ulasan", reviews.reason);
+  const sections = {
+    PRICE_LIST: prices.status === "fulfilled" ? prices.value : "<p>Daftar harga sementara belum dapat dimuat.</p>",
+    TESTIMONIALS: reviews.status === "fulfilled" ? reviews.value : "<p>Ulasan sementara belum dapat dimuat.</p>",
+  };
+  return c.html(homepage.replace(/\{\{(PRICE_LIST|TESTIMONIALS)\}\}/g,
+    (_, key: keyof typeof sections) => sections[key]));
 });
-
-// ─── GET /sitemap.xml ────────────────────────────────────────────────────────
+landing.get("/artikel", (c) => c.html(listing));
+landing.get("/artikel/:slug", (c) => {
+  const article = articles.find(item => item.slug === c.req.param("slug"));
+  if (!article) return c.notFound();
+  return c.html(renderPage(articlePath(article), article.title + " — YokMabar",
+    article.description, articleDetail(article)));
+});
+landing.get("/landing/article-list.html", (c) => c.redirect("/artikel", 301));
+landing.get("/landing/index.html", (c) => c.redirect("/", 301));
+landing.get("/landing/", (c) => c.redirect("/", 301));
+landing.use("/landing/*", serveStatic({ root: "./public" }));
 
 landing.get("/sitemap.xml", (c) => {
-  const pages = [
-    { url: "/",        priority: "1.0", changefreq: "weekly"  },
-    { url: "/terms",   priority: "0.3", changefreq: "monthly" },
-    { url: "/privacy", priority: "0.3", changefreq: "monthly" },
-  ];
-
-  const urls = pages.map(({ url, priority, changefreq }) => `
-  <url>
-    <loc>${APP_URL}${url}</loc>
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
-  </url>`).join("");
-
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}
-</urlset>`;
-
-  return c.body(xml, 200, { "Content-Type": "application/xml" });
+  const paths = ["/", "/terms", "/privacy", "/artikel", ...articles.map(articlePath)];
+  const urls = paths.map(path => `  <url><loc>${escapeHtml(APP_URL + path)}</loc></url>`).join("\n");
+  return c.body(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>`, 200, { "Content-Type": "application/xml; charset=utf-8" });
 });
+
 
 // ─── GET /robots.txt ──────────────────────────────────────────────────────────
 
@@ -1063,6 +838,7 @@ ${FOOTER}
     `Syarat & Ketentuan — ${APP_NAME}`,
     `Baca syarat dan ketentuan penggunaan layanan top up game ${APP_NAME}.`,
     body,
+    c.req.path,
   ));
 });
 
@@ -1134,6 +910,7 @@ ${FOOTER}
     `Kebijakan Privasi — ${APP_NAME}`,
     `Pelajari bagaimana ${APP_NAME} mengumpulkan, menggunakan, dan melindungi data pribadimu.`,
     body,
+    c.req.path,
   ));
 });
 
